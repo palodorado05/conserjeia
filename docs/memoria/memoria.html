@@ -4,74 +4,71 @@
 <meta charset="utf-8">
 <title>Conserje IA · Memoria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --marino: #1F3A68; --marino2: #2C4A7A; --oro: #E3BE79; --oro-claro: #FBEFD5;
-    --beige: #FDF3E0; --crema: #FFFBF3; --azul-claro: #E9EFF8; --tinta: #262A33; --gris: #7C8391;
-  }
-  @page { size: A4; margin: 19mm 17mm 16mm 17mm; }
+  /* Formato de informe: sobrio, en negro y gris, tablas con filetes finos */
+  :root { --tinta: #1a1a1a; --gris: #555; --gris-claro: #8a8a8a; --linea: #bdbdbd; --fondo-suave: #f4f4f4; }
+  @page { size: A4; margin: 22mm 22mm 20mm 22mm; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; background: #fff; color: var(--tinta); font: 9.5pt/1.45 'Lora', Georgia, serif; }
+  body { margin: 0; background: #fff; color: var(--tinta); font: 10.2pt/1.5 'Source Serif 4', Georgia, serif; text-align: justify; hyphens: auto; }
   p { margin: 0 0 6pt; }
-  b, strong { font-weight: 700; color: #1d212a; }
-  h1 { font: 600 16.5pt/1.25 'Poppins', sans-serif; color: var(--marino); text-align: center; margin: 2pt 0 3pt; letter-spacing: .01em; }
-  .subtitulo { text-align: center; font: 400 8.8pt/1.45 'Poppins', sans-serif; color: var(--gris); margin-bottom: 11pt; }
-  .banda { background: var(--marino); color: #fff; font: 600 11pt 'Poppins', sans-serif; padding: 7pt 12pt; letter-spacing: .03em; margin: 12pt 0 9pt; break-after: avoid; }
-  .sub { text-align: center; font: 500 10pt 'Poppins', sans-serif; color: var(--marino2); text-transform: uppercase; letter-spacing: .04em;
-         border-top: 1px solid var(--oro); border-bottom: 1px solid var(--oro); padding: 4pt 0; margin: 10pt 0 8pt; break-after: avoid; }
-  h3 { font: 500 9.6pt 'Poppins', sans-serif; color: var(--marino2); text-transform: uppercase; letter-spacing: .04em;
-       margin: 11pt 0 6pt; break-after: avoid; }
-  h3 span.n { display: inline-block; min-width: 20pt; }
-  h3 span.t { background: var(--oro-claro); padding: 2pt 7pt 2pt 5pt; }
-  h4 { font: 600 8.6pt 'Poppins', sans-serif; color: var(--marino); text-transform: uppercase; letter-spacing: .04em; margin: 7pt 0 3pt; break-after: avoid; }
-  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.7pt; line-height: 1.38; break-inside: auto; }
+  b, strong { font-weight: 600; }
+  a { color: var(--tinta); text-decoration: none; }
+  h1 { font: 700 17pt/1.25 'Source Serif 4', serif; text-align: center; margin: 0 0 4pt; letter-spacing: .02em; }
+  .subtitulo { text-align: center; font: italic 10pt/1.45 'Source Serif 4', serif; color: var(--gris); margin-bottom: 6pt; }
+  .grupo { text-align: center; font: 400 9.5pt/1.5 'Source Serif 4', serif; color: var(--tinta); margin: 0 0 6pt; padding-bottom: 10pt; border-bottom: 1px solid var(--tinta); }
+  .grupo span { color: var(--gris) !important; }
+  .banda { font: 700 11pt 'Source Serif 4', serif; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta);
+           border-bottom: 1.2px solid var(--tinta); padding: 0 0 3pt; margin: 16pt 0 8pt; break-after: avoid; text-align: left; }
+  h3 { font: 700 10.6pt 'Source Serif 4', serif; color: var(--tinta); margin: 12pt 0 5pt; break-after: avoid; text-align: left; }
+  h3 span.n { display: inline-block; min-width: 18pt; }
+  h3 span.t { font-variant: small-caps; text-transform: lowercase; letter-spacing: .03em; font-size: 11.2pt; }
+  h4 { font: italic 600 10pt 'Source Serif 4', serif; color: var(--tinta); margin: 8pt 0 3pt; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; font-size: 8.8pt; line-height: 1.38; text-align: left;
+          border-top: 1.2px solid var(--tinta); border-bottom: 1.2px solid var(--tinta); }
   tr { break-inside: avoid; }
-  th { background: var(--beige); text-align: left; font-weight: 700; padding: 4pt 6pt; border: 1px solid var(--oro); vertical-align: top; }
-  td { padding: 4pt 6pt; border: 1px solid var(--oro); vertical-align: top; }
+  th { font-weight: 600; padding: 4pt 6pt; border-bottom: .8px solid var(--tinta); vertical-align: bottom; background: none; }
+  td { padding: 3.5pt 6pt; border-bottom: .4px solid #dedede; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
   td.num, th.num { text-align: right; white-space: nowrap; }
   td:first-child { font-weight: 600; }
   table.libre td:first-child { font-weight: 400; }
-  .idea { background: var(--azul-claro); padding: 7pt 11pt 6pt; margin: 6pt 0 9pt; break-inside: avoid; }
-  .idea .et { font: 600 7.8pt 'Poppins', sans-serif; color: var(--marino2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2pt; }
+  thead th { border-top: none; }
+  tr > th[colspan] { border-top: .8px solid var(--tinta); }
+  .idea { border-left: 2px solid var(--tinta); padding: 2pt 0 2pt 10pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  .idea .et { font: 600 9.4pt 'Source Serif 4', serif; font-variant: small-caps; text-transform: lowercase; letter-spacing: .04em; margin-bottom: 2pt; }
   .idea p:last-child { margin-bottom: 0; }
-  .tarjetas { display: grid; gap: 9pt; margin: 5pt 0 9pt; break-inside: avoid; }
-  .t2 { grid-template-columns: 1fr 1fr; } .t3 { grid-template-columns: 1fr 1fr 1fr; } .t4 { grid-template-columns: repeat(4, 1fr); }
-  .tarjeta { background: var(--crema); border: 1px solid var(--oro); padding: 7pt 9pt; }
-  .tarjeta .tt { font: 600 8pt 'Poppins', sans-serif; color: var(--marino); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3pt; }
+  .tarjetas { display: grid; gap: 14pt; margin: 4pt 0 8pt; break-inside: avoid; }
+  .t2 { grid-template-columns: 1fr 1fr; } .t3 { grid-template-columns: 1fr 1fr 1fr; }
+  .tarjeta { font-size: 9.4pt; text-align: left; }
+  .tarjeta .tt { font: 600 9.4pt 'Source Serif 4', serif; font-variant: small-caps; text-transform: lowercase; letter-spacing: .04em;
+                 border-bottom: .8px solid var(--tinta); padding-bottom: 2pt; margin-bottom: 4pt; }
   .tarjeta ul { margin: 0; padding-left: 13pt; } .tarjeta li { margin-bottom: 2pt; }
-  .bloques { display: grid; gap: 6pt; margin: 6pt 0 9pt; break-inside: avoid; }
-  .bloque { background: var(--marino); color: #fff; text-align: center; padding: 7pt 6pt 6pt; font: 400 8pt/1.35 'Poppins', sans-serif; }
-  .bloque .v { display: block; font: 600 14pt 'Poppins', sans-serif; margin-bottom: 1pt; }
-  .ejemplo { border-left: 3px solid var(--oro); background: var(--crema); padding: 6pt 10pt; margin: 4pt 0 8pt; font-size: 9pt; break-inside: avoid; }
-  .ejemplo .quien { font: 600 7.8pt 'Poppins', sans-serif; color: var(--marino); text-transform: uppercase; letter-spacing: .05em; }
-  .cita-lph { display:inline-block; background:#E3EDF9; color:#234B82; font:600 7.6pt 'Poppins',sans-serif; padding:0 4pt; border-radius:3pt; }
-  .bloque.claro { background: var(--azul-claro); color: var(--marino); }
-  .pill { display: inline-block; font: 500 6.8pt 'Poppins', sans-serif; letter-spacing: .03em; padding: 1pt 5pt; border-radius: 8pt; vertical-align: 1pt; white-space: nowrap; }
-  .med { background: #E3EDF9; color: #234B82; } .est { background: #FCE9C8; color: #8A5610; } .cal { background: #ECEEF2; color: #4A5163; }
-  ul.lista { margin: 2pt 0 7pt; padding-left: 15pt; } ul.lista li { margin-bottom: 2pt; }
-  .figura { margin: 6pt 0 4pt; break-inside: avoid; text-align: center; }
+  .bloques { display: grid; margin: 8pt 0 10pt; break-inside: avoid; border-top: 1.2px solid var(--tinta); border-bottom: 1.2px solid var(--tinta); }
+  .bloque { text-align: center; padding: 6pt 6pt 5pt; font: 400 8.6pt/1.35 'Source Serif 4', serif; color: var(--gris); border-right: .4px solid #dedede; }
+  .bloque:last-child { border-right: none; }
+  .bloque .v { display: block; font: 700 14pt 'Source Serif 4', serif; color: var(--tinta); margin-bottom: 1pt; }
+  .pill { font: italic 400 8.6pt 'Source Serif 4', serif; color: var(--gris); white-space: nowrap; text-transform: lowercase; }
+  .pill::before { content: "["; } .pill::after { content: "]"; }
+  ul.lista { margin: 2pt 0 7pt; padding-left: 15pt; text-align: left; } ul.lista li { margin-bottom: 2pt; }
+  .figura { margin: 8pt 0 4pt; break-inside: avoid; text-align: center; }
   .figura svg { width: 100%; height: auto; }
-  .pie { font-style: italic; font-size: 8.2pt; color: var(--gris); text-align: center; margin: 2pt 0 9pt; }
-  .salto { break-before: page; }
-  .dafo { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--oro); margin: 5pt 0 9pt; break-inside: avoid; }
-  .dafo > div { padding: 6pt 9pt; border: .5px solid var(--oro); }
-  .dafo .tt { font: 600 8pt 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--marino); margin-bottom: 2pt; }
-  .dafo ul { margin: 0; padding-left: 13pt; }
-  .dafo .f { background: #F2F6FB; } .dafo .d { background: #FFF8EC; } .dafo .o { background: #F2F6FB; } .dafo .a { background: #FFF8EC; }
-  .grupo { text-align: center; font: 500 9pt 'Poppins', sans-serif; color: var(--marino2); margin: -5pt 0 10pt; }
-  .fuentes { font-size: 7.8pt; color: var(--gris); line-height: 1.35; }
-  .fuentes a { color: var(--marino2); text-decoration: none; }
-  code { font: 8pt 'Inter', monospace; background: #F3F1EC; padding: 0 3pt; }
+  .pie { font: 400 8.6pt/1.4 'Source Serif 4', serif; color: var(--gris); text-align: center; margin: 3pt 0 10pt; }
+  .ejemplo { border-left: 2px solid var(--linea); padding: 3pt 0 3pt 10pt; margin: 5pt 0 9pt; font-size: 9.6pt; break-inside: avoid; text-align: left; }
+  .ejemplo .quien { font: 600 8.6pt 'Source Serif 4', serif; font-variant: small-caps; text-transform: lowercase; letter-spacing: .04em; color: var(--gris); }
+  .cita-lph { font-weight: 600; }
+  .cita-lph::before { content: "["; } .cita-lph::after { content: "]"; }
+  .fuentes { font-size: 8.2pt; color: var(--gris); line-height: 1.35; text-align: left; }
+  code { font: 8.2pt 'Inter', monospace; background: var(--fondo-suave); padding: 0 2pt; }
+  sub { font-size: 7pt; }
 </style>
 </head>
 <body>
 
-<h1>MEMORIA — CONSERJE IA</h1>
-<div class="subtitulo">Un equipo de agentes que atiende a los vecinos de una comunidad y su plan de negocio<br>
-Práctica final · Deep Learning para Business Analytics · Comillas ICADE · Curso 2026–2027</div>
-<div class="grupo">Grupo: {{GRUPO}}<br><span style="color:#7C8391;font-weight:400">Código y datos: github.com/palodorado05/conserjeia</span></div>
+<h1>Conserje IA</h1>
+<div class="subtitulo">Memoria del proyecto final: un sistema de agentes para comunidades de propietarios y su plan de negocio</div>
+<div class="grupo">{{GRUPO}}<br>Deep Learning para Business Analytics · Universidad Pontificia Comillas (ICADE) · Curso 2026–2027<br><span>Código y datos: github.com/palodorado05/conserjeia · Diciembre de 2026</span></div>
 
 <h3><span class="n">0.</span><span class="t">ANTES DE EMPEZAR: USO DE IA Y CÓMO LEER LAS CIFRAS</span></h3>
 <table>
@@ -82,7 +79,7 @@ Práctica final · Deep Learning para Business Analytics · Comillas ICADE · Cu
 </table>
 <p>Hemos revisado, ejecutado y probado todo lo entregado. Los prompts están en el código (<code>app/agents/</code>) y el historial de construcción se conserva. Cada cifra de esta memoria lleva una etiqueta: <span class="pill med">MEDIDO</span> sale de los registros de la app; <span class="pill est">ESTIMACIÓN</span> es un supuesto nuestro con su razón al lado; <span class="pill cal">CALCULADO</span> combina las dos.</p>
 
-<div class="idea"><div class="et">El proyecto en tres líneas</div>
+<div class="idea"><div class="et">Resumen</div>
 <p>Los vecinos escriben al conserje por chat o por correo. Un equipo de agentes entiende el mensaje y <b>hace el trabajo</b>: apunta la avería en Notion, cita al técnico en Google Calendar, contesta por Outlook, cierra la avería cuando el técnico ya ha ido y resuelve dudas de la Ley de Propiedad Horizontal citando el artículo, o dice "no lo sé" cuando no está seguro.</p></div>
 
 <div class="bloques" style="grid-template-columns:repeat(4,1fr)">
@@ -95,7 +92,7 @@ Práctica final · Deep Learning para Business Analytics · Comillas ICADE · Cu
 <div class="banda">PARTE 1 · EL NEGOCIO</div>
 
 <h3><span class="n">1.</span><span class="t">EL PROBLEMA Y DE QUIÉN ES</span></h3>
-<p>En España hay alrededor de <b>un millón de comunidades de propietarios</b> <span class="pill est">ESTIMACIÓN [1]</span> y casi todas las lleva un <b>administrador de fincas</b>. En Madrid hay unos 3.500 administradores colegiados para más de 200.000 comunidades <span class="pill est">[2]</span>: <b>casi 60 comunidades por persona</b>.</p>
+<p>En España hay alrededor de <b>un millón de comunidades de propietarios</b> <span class="pill est">ESTIMACIÓN</span><sup>[1]</sup> y casi todas las lleva un <b>administrador de fincas</b>. En Madrid hay unos 3.500 administradores colegiados para más de 200.000 comunidades <sup>[2]</sup>: <b>casi 60 comunidades por persona</b>.</p>
 <p>Su día a día está lleno de mensajes pequeños y repetidos: "hay una gotera", "¿cómo va lo del ascensor?", "¿puede votar el vecino que no paga?". Cada uno obliga a leer, entender, mirar la agenda, llamar a un técnico, apuntarlo y contestar. Es trabajo que no se cobra aparte y que, cuando se retrasa, enfada a los vecinos.</p>
 <p><b>Quien paga es el administrador de fincas</b> (o la gestoría). <b>Quien escribe es el vecino.</b> El administrador gana tiempo y da imagen de servicio rápido; el vecino recibe respuesta en segundos, también a las once de la noche.</p>
 
@@ -106,10 +103,10 @@ Práctica final · Deep Learning para Business Analytics · Comillas ICADE · Cu
   <tr><td>SAM · Comunidad de Madrid</td><td>200.000 comunidades × 19 €/mes × 12 <span class="pill est">ESTIMACIÓN</span></td><td class="num">45,6 M€</td></tr>
   <tr><td>SOM · objetivo a 3 años</td><td>~{{COM36}} comunidades (plan del §11): el 0,15 % de Madrid <span class="pill cal">CALCULADO</span></td><td class="num">≈ 70.000 €</td></tr>
 </table>
-<p>El sector está <b>muy fragmentado</b>: el mayor operador, inmho, lleva unas 15.000 comunidades <span class="pill est">[1]</span>. Hay miles de despachos pequeños sin equipo técnico propio: ese es nuestro cliente.</p>
+<p>El sector está <b>muy fragmentado</b>: el mayor operador, inmho, lleva unas 15.000 comunidades <sup>[1]</sup>. Hay miles de despachos pequeños sin equipo técnico propio: ese es nuestro cliente.</p>
 <table>
   <tr><th style="width:24%">Competidor</th><th>Qué ofrece</th><th style="width:33%">Qué no hace (nuestro hueco)</th></tr>
-  <tr><td>Software de gestión (Fynkus, Cegid Finca3, Comunix…)</td><td>Contabilidad, recibos, actas y portal del vecino. Comunix publica 29 €/mes <span class="pill est">[3]</span>; el resto, a medida.</td><td>No entiende el mensaje libre del vecino ni actúa solo.</td></tr>
+  <tr><td>Software de gestión (Fynkus, Cegid Finca3, Comunix…)</td><td>Contabilidad, recibos, actas y portal del vecino. Comunix publica 29 €/mes <sup>[3]</sup>; el resto, a medida.</td><td>No entiende el mensaje libre del vecino ni actúa solo.</td></tr>
   <tr><td>Portales de vecinos (Tucomunidad…)</td><td>Formularios de incidencias y documentos.</td><td>Son formularios: nadie contesta al momento.</td></tr>
   <tr><td>Administradores digitales (inmho)</td><td>Gestión completa con tecnología propia.</td><td>Compiten con nuestro cliente: no le venden su tecnología.</td></tr>
   <tr><td>Asistentes generalistas (ChatGPT, Gemini…)</td><td>Responden dudas legales gratis.</td><td>No tienen la agenda, el Notion ni el correo del despacho, y pueden inventarse un artículo.</td></tr>
@@ -215,7 +212,7 @@ Práctica final · Deep Learning para Business Analytics · Comillas ICADE · Cu
   <text x="652" y="300" text-anchor="end" fill="#5b6270" font-size="9">motor de los agentes: Gemini (API)</text><text x="652" y="312" text-anchor="end" fill="#5b6270" font-size="9">o qwen3:8b (local, de respaldo)</text>
   </g>
 </svg>
-<p class="pie">Figura 1. Quién llama a quién. En azul, el camino normal; en ámbar discontinuo, los caminos que acaban en un humano.</p></div>
+<p class="pie">Figura 1. Quién llama a quién. En trazo continuo, el camino normal; en discontinuo, los caminos que acaban en un humano.</p></div>
 <div class="idea"><div class="et">Por qué este reparto, en el lenguaje de clase (Tema A y Tema B)</div>
 <p>En la clasificación del Tema A, nuestro sistema es un <b>router</b> (el modelo elige entre ramas conocidas: avería, consulta legal, estado o "no es de la comunidad") con <b>cadenas fijas</b> dentro de cada rama, y termina con el patrón <b>escritor y verificador</b> del Tema B. Es a propósito: los pasos los conocemos, así que un <b>agente autónomo</b> (la alternativa que descartamos) habría salido más caro, menos predecible y, sobre todo, peligroso, porque un correo con trampa tendría acceso directo a las herramientas que escriben. Tampoco usamos <b>abanico</b> (sub-agentes en paralelo): la tarea es secuencial (para citar al técnico hace falta antes saber qué avería es), y en ese caso el Tema B dice que paralelizar solo cuesta contextos de más. El verificador no comparte contexto con el redactor para revisar "con ojos limpios".</p></div>
 
@@ -314,7 +311,7 @@ Práctica final · Deep Learning para Business Analytics · Comillas ICADE · Cu
 <p>No todos los mensajes cuestan igual: con los 8 correos de ejemplo, las consultas legales gastaron casi el doble (3.152 y 2.672 tokens de entrada) que una avería (~1.580), porque llevan cinco trozos de la ley en el contexto y el agente legal razona. El correo trampa costó 0: se bloquea antes de llamar al modelo.</p>
 
 <h3><span class="n">10.</span><span class="t">PRECIO, INGRESOS Y MARGEN</span></h3>
-<p>Cobramos al administrador <b>19 € al mes por comunidad</b> <span class="pill est">ESTIMACIÓN</span>. Un administrador cobra entre 3 y 9 € por vivienda al mes <span class="pill est">[4]</span>: de 90 a 270 € por una comunidad de 30 viviendas. Nuestro precio es <b>entre el 7 % y el 21 %</b> de lo que él ingresa por esa comunidad, a cambio de quitarle la mayor parte de los mensajes pequeños.</p>
+<p>Cobramos al administrador <b>19 € al mes por comunidad</b> <span class="pill est">ESTIMACIÓN</span>. Un administrador cobra entre 3 y 9 € por vivienda al mes <sup>[4]</sup>: de 90 a 270 € por una comunidad de 30 viviendas. Nuestro precio es <b>entre el 7 % y el 21 %</b> de lo que él ingresa por esa comunidad, a cambio de quitarle la mayor parte de los mensajes pequeños.</p>
 <div class="bloques" style="grid-template-columns:repeat(3,1fr)">
   <div class="bloque claro"><span class="v">19 €</span>precio por comunidad y mes</div>
   <div class="bloque claro"><span class="v">{{API_COM}}</span>coste del modelo por comunidad y mes (API)</div>

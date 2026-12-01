@@ -98,9 +98,24 @@ def barrido() -> str:
     return "".join(t) + "</table>"
 
 
+# Formato informe: un solo color de acento (azul oscuro) y grises
+SOBRIO = {"#FFFBF3": "#FFFFFF", "#F4F7FC": "#FFFFFF", "#FDF3E0": "#F2F2F2", "#FFF4E5": "#FFFFFF",
+          "#E3BE79": "#7A7A7A", "#C27A1A": "#6E6E6E", "#8A5610": "#4A4A4A", "#6b4a12": "#333333",
+          "#5b6270": "#555555", "#dbe3f0": "#E6E6E6", "#1F3A68": "#1F2F4A"}
+
+
+def sobrio(svg: str) -> str:
+    for a, b in SOBRIO.items():
+        svg = re.sub(re.escape(a), b, svg, flags=re.I)
+    return svg
+
+
 def main() -> None:
     import graficos
-    html = (AQUI / "memoria.html").read_text(encoding="utf-8")
+    graficos.AZUL, graficos.AMBAR = "#1F2F4A", "#9A9A9A"
+    graficos.TINTA, graficos.SUAVE, graficos.REJILLA = "#1A1A1A", "#666666", "#E2E2E2"
+    graficos.FUENTE = "font-family:'Source Serif 4',serif"
+    html = sobrio((AQUI / "memoria.html").read_text(encoding="utf-8"))
     html = (html.replace("<!--TOKENS-->", graficos.tokens()).replace("<!--CAJA-->", graficos.caja())
                 .replace("<!--NSTAR-->", graficos.nstar()).replace("<!--BARRIDO-->", barrido()))
     v = valores()
