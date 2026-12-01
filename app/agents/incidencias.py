@@ -148,3 +148,30 @@ def _cita_de(inc_id: str) -> dict | None:
         if inc_id in e.get("titulo", ""):
             return {"id": e["id"], "inicio": e["inicio"], "fin": e["fin"], "tecnico": e["titulo"].split(" · ")[0]}
     return None
+
+
+def cerrar_vencidas() -> list[dict]:
+    """Cierra en Notion las incidencias abiertas cuya visita del técnico (en Google Calendar) ya ha pasado.
+
+    Regla: si en la agenda hay una visita con el identificador de la incidencia en el título y su hora de fin
+    ya pasó, se da por resuelta -> Estado "Cerrada" y se anota en la descripción. El administrador puede
+    reabrirla a mano en Notion si el técnico no lo arregló. Devuelve la lista de incidencias cerradas.
+    """
+    tz = zona()
+    ahora = datetime.now(tz).replace(tzinfo=None)
+    abiertas = [i for i in P.llamar("incidencias", "notion.leer") if i.get("estado") != "Cerrada"]
+    if not abiertas:
+        return []
+    visitas = P.llamar("incidencias", "calendario.leer", desde=(ahora - timedelta(days=60)).isoformat(timespec="minutes"),
+                       hasta=ahora.isoformat(timespec="minutes"))
+    cerradas = []
+    for inc in abiertas:
+        hechas = [v for v in visitas if f"({inc['id']})" in v.get("titulo", "") and v.get("fin") and v["fin"][:16] <= ahora.isoformat(timespec="minutes")]
+        if not hechas:
+            continue
+        v = max(hechas, key=lambda x: x["fin"])
+        fecha = datetime.fromisoformat(v["inicio"][:16]).strftime("%d/%m")
+        nota = f"{inc.get('descripcion', '')} · Cerrada automáticamente tras la visita del {fecha}.".strip(" ·")
+        P.llamar("incidencias", "notion.actualizar", page_id=inc.get("page_id", inc["id"]), estado="Cerrada", descripcion=nota)
+        cerradas.append({"id": inc["id"], "titulo": inc.get("titulo", ""), "visita": v["inicio"][:16]})
+    return cerradas

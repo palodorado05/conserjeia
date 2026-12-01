@@ -27,6 +27,18 @@ ollama:
   num_ctx: 8192
   timeout_s: 300
 
+# Qué motor responde. Se puede cambiar sin tocar este fichero con LLM_PROVEEDOR=gemini en .env
+llm:
+  proveedor: ollama          # ollama (local, privado, lento sin GPU) | gemini (API de Google, rápido)
+  respaldo_ollama: true      # si Gemini falla o se acaba la cuota gratis, se usa Ollama
+
+gemini:                      # sólo con proveedor: gemini. La clave va en .env (GEMINI_API_KEY), nunca aquí
+  url: "https://generativelanguage.googleapis.com/v1beta"
+  modelo: auto               # auto = el Flash-Lite estable más nuevo de la cuenta (más cuota gratis). O un nombre exacto
+  timeout_s: 60
+  max_reintentos_429: 2      # si Google dice "demasiadas peticiones", espera lo que pide (máx. espera_max_s) y reintenta
+  espera_max_s: 20
+
 # Esfuerzo de razonamiento por tipo de tarea (parámetro `think` de qwen3).
 # true  = el modelo razona antes de contestar (más tokens de salida, más lento, más preciso)
 # false = contesta directamente
@@ -59,7 +71,7 @@ guardrails:
 # Qué agente puede usar qué herramienta. Lo que no está aquí está DENEGADO.
 permisos:
   orquestador: ["correo.leer", "correo.escribir"]
-  incidencias: ["notion.leer", "notion.escribir", "calendario.leer", "calendario.escribir"]
+  incidencias: ["notion.leer", "notion.escribir", "notion.actualizar", "calendario.leer", "calendario.escribir"]
   legal: []
   redactor: []
   verificador: []
@@ -99,6 +111,7 @@ mcp:
     calendario.escribir: {servidor: google,  nombre: "create-event"}
     notion.leer:         {servidor: notion,  nombre: "API-query-data-source"}
     notion.escribir:     {servidor: notion,  nombre: "API-post-page"}
+    notion.actualizar:   {servidor: notion,  nombre: "API-patch-page"}    # cambiar el Estado (cerrar tras la visita)
 
   # Identificadores de vuestras cuentas/bases (no son secretos, pero tampoco van al repo si no queréis)
   notion_data_source_id: "${NOTION_DATA_SOURCE_ID}"   # id de la base "Incidencias"

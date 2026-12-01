@@ -62,6 +62,19 @@ Sin Ollama la app **también arranca**, en *modo degradado*:
 
 La cabecera lo indica en rojo.
 
+### Más rápido: Gemini como motor (opcional)
+
+En un portátil sin GPU, `qwen3:8b` tarda 1-3 minutos por mensaje. Para la demo se puede usar la API gratuita
+de Gemini:
+
+1. Crea una clave en https://aistudio.google.com/apikey con la cuenta de Gmail del proyecto.
+2. En `.env` pon `LLM_PROVEEDOR=gemini` y `GEMINI_API_KEY=tu_clave`.
+
+El programa elige solo el modelo **Flash-Lite** más nuevo de la cuenta, que es el que más cuota gratuita
+tiene. Si Gemini falla o se acaba la cuota del día, responde Ollama. **Ojo:** con Gemini los mensajes salen
+a Google y, en la capa gratuita, Google puede usarlos para mejorar sus productos. Usadlo solo con datos
+de prueba. Los embeddings del RAG siguen siendo locales (Ollama).
+
 **Semillas:** `semilla: 42` en `config.yaml`. Se pasa a Ollama (`options.seed`) y a `random`, con
 temperatura 0 en las tareas de clasificación y verificación.
 
@@ -240,6 +253,19 @@ Conjunto anotado en `eval/preguntas.jsonl`: 34 preguntas de vecinos con su artí
 de dominio. Resultados en `eval/resultados_rag.json` y `eval/barrido_trozo.md`.
 
 ---
+
+### Cierre automático de incidencias
+
+Cuando una incidencia tiene una visita en Google Calendar cuyo título lleva su identificador, por ejemplo
+`Fontanero · Fuga (INC-0009)`, y la hora de fin ya ha pasado, el conserje la marca **Cerrada** en Notion y
+lo anota en la descripción. Se ejecuta:
+
+- antes de cada procesado de la bandeja;
+- en la tarea en bucle;
+- con el botón *Cerrar las que ya tuvieron visita* de la pestaña Incidencias.
+
+Usa la herramienta `notion.actualizar` (`API-patch-page`), con permiso de escritura solo para el agente
+de incidencias. Si el técnico no lo arregló, el administrador la reabre a mano en Notion.
 
 ## 7. Tarea en bucle (bonus)
 

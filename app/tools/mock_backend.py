@@ -64,7 +64,16 @@ class BackendMock:
 
     # --- notion -------------------------------------------------------------
     def notion_leer(self, e, estado=None):
-        return [dict(i) for i in e["incidencias"] if estado is None or i["estado"] == estado]
+        return [{**i, "page_id": i["id"]} for i in e["incidencias"] if estado is None or i["estado"] == estado]
+
+    def notion_actualizar(self, e, page_id, estado, descripcion=None):
+        for i in e["incidencias"]:
+            if i["id"] == page_id:
+                i["estado"] = estado
+                if descripcion is not None:
+                    i["descripcion"] = descripcion
+                return {"id": i["id"]}
+        raise KeyError(f"no existe la incidencia {page_id}")
 
     def notion_escribir(self, e, titulo, categoria, prioridad, vivienda, descripcion):
         n = f"INC-{len(e['incidencias']) + 1:04d}"

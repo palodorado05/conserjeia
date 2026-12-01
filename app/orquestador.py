@@ -189,7 +189,21 @@ def _propio_o_automatico(c: dict) -> bool:
             or de == cfg()["comunidad"]["correo_administrador"].lower())
 
 
+def cerrar_incidencias_vencidas() -> dict:
+    """Mantenimiento: cierra en Notion las incidencias cuya visita del técnico ya pasó (con su propia traza)."""
+    with traza.sesion("mantenimiento") as t:
+        try:
+            cerradas = incidencias.cerrar_vencidas()
+        except P.PlataformaCaida as e:
+            t.cerrar()
+            return {"error": str(e), "cerradas": []}
+        t.evento("cierre_automatico", cerradas=[c["id"] for c in cerradas])
+        t.cerrar()
+    return {"cerradas": cerradas}
+
+
 def procesar_bandeja(maximo: int = 20) -> list[dict]:
+    cerrar_incidencias_vencidas()
     with traza.sesion("correo") as t:
         try:
             correos = P.llamar("orquestador", "correo.leer")

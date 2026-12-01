@@ -157,13 +157,20 @@ class BackendMCP:
         out = []
         for p in (r.get("results", []) if isinstance(r, dict) else []):
             pr = p.get("properties", {})
-            inc = {"id": p["id"][:8], "titulo": _txt(pr.get("Nombre")), "categoria": _sel(pr.get("Categoría")),
+            inc = {"id": p["id"][:8], "page_id": p["id"], "titulo": _txt(pr.get("Nombre")), "categoria": _sel(pr.get("Categoría")),
                    "prioridad": _sel(pr.get("Prioridad")), "vivienda": _txt(pr.get("Vivienda")),
                    "estado": _sel(pr.get("Estado")) or "Abierta", "descripcion": _txt(pr.get("Descripción")),
                    "fecha": (pr.get("Fecha", {}).get("date") or {}).get("start", "") or p.get("created_time", "")[:10]}
             if estado is None or inc["estado"] == estado:
                 out.append(inc)
         return out
+
+    def notion_actualizar(self, page_id, estado, descripcion=None):
+        props = {"Estado": {"select": {"name": estado}}}
+        if descripcion is not None:
+            props["Descripción"] = {"rich_text": [{"text": {"content": descripcion[:1900]}}]}
+        self.llamar_crudo("notion.actualizar", {"page_id": page_id, "properties": props})
+        return {"id": page_id[:8]}
 
     def notion_escribir(self, titulo, categoria, prioridad, vivienda, descripcion):
         def texto(v):

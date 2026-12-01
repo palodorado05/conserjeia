@@ -122,6 +122,11 @@ def enviados():
     return json.loads(ruta("data/mock/estado.json").read_text(encoding="utf-8"))["enviados"][::-1]
 
 
+@app.post("/api/incidencias/cerrar_vencidas")
+def incidencias_cerrar_vencidas():
+    return {"trabajo": _lanzar("cierre", lambda job: orquestador.cerrar_incidencias_vencidas())}
+
+
 @app.get("/api/incidencias")
 def incidencias():
     return sorted(_panel("notion.leer"), key=lambda i: i.get("fecha", ""), reverse=True)

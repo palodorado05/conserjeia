@@ -33,6 +33,8 @@ def consumo_medido() -> dict:
         u = json.loads(l)
         if u.get("canal") not in ("chat", "correo") or not u.get("ok", True):
             continue
+        if str(u.get("modelo", "")).startswith("gemini"):
+            continue      # el modelo financiero es el del modelo abierto servido en GPU (Ollama); Gemini se usa en la demo
         s = ses[u["sesion"]]
         s["in"] += u["tokens_in"]; s["out"] += u["tokens_out"]; s["ms"] += u["ms"]; s["llm"] += 1
     v = [s for s in ses.values() if s["llm"] > 0]

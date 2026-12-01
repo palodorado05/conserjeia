@@ -23,7 +23,9 @@ async function cargarEstado() {
   const llmOk = l.ollama && l.modelo_ok;
   const pl = [["outlook", "Outlook"], ["google", "Calendar"], ["notion", "Notion"]];
   $("#estado").innerHTML =
-    `<span class="pastilla" title="Modelo local servido por Ollama"><span class="punto ${llmOk ? "" : l.ollama ? "medio" : "mal"}"></span>${esc(l.modelo)}${llmOk ? "" : l.ollama ? " (falta el modelo)" : " · sin Ollama: modo degradado"}</span>` +
+    (l.proveedor === "gemini"
+      ? `<span class="pastilla" title="API de Gemini (Google, en la nube). Si falla o se acaba la cuota gratis, responde Ollama."><span class="punto ${l.modelo_ok ? "" : "mal"}"></span>Gemini · ${esc(l.modelo)}</span>`
+      : `<span class="pastilla" title="Modelo local servido por Ollama"><span class="punto ${llmOk ? "" : l.ollama ? "medio" : "mal"}"></span>${esc(l.modelo)}${llmOk ? "" : l.ollama ? " (falta el modelo)" : " · sin Ollama: modo degradado"}</span>`) +
     `<span class="pastilla" title="RAG sobre la LPH"><span class="punto ${ESTADO.rag.modo === "sin corpus" ? "mal" : ESTADO.rag.modo === "lexico" ? "medio" : ""}"></span>RAG ${esc(ESTADO.rag.modo)}</span>` +
     (ESTADO.modo_plataformas === "mcp"
       ? `<span class="pastilla" title="Outlook, Google Calendar y Notion reales, vía servidores MCP"><span class="punto"></span>MCP: cuentas reales</span>`
@@ -32,7 +34,7 @@ async function cargarEstado() {
       const caida = ESTADO.caidas.includes(k);
       return `<button class="pastilla" data-plat="${k}" title="Clic para ${caida ? "restaurar" : "simular una caída de"} ${n}"><span class="punto ${caida ? "mal" : ""}"></span>${n}${caida ? " caída" : ""}</button>`;
     }).join("");
-  $("#pie-modelo").textContent = `Modelo ${l.modelo} en local (Ollama) · razonamiento: ` +
+  $("#pie-modelo").textContent = (l.proveedor === "gemini" ? `Modelo ${l.modelo} por la API de Gemini (Google; respaldo: Ollama)` : `Modelo ${l.modelo} en local (Ollama)`) + ` · razonamiento: ` +
     Object.entries(ESTADO.esfuerzo).map(([k, v]) => `${k} ${v ? "sí" : "no"}`).join(", ");
   $("#reiniciar").hidden = ESTADO.modo_plataformas !== "mock";
 }
@@ -131,7 +133,9 @@ const VISTAS = {
   },
   async incidencias() {
     const l = await api("/api/incidencias");
-    return `<div class="barra"><h2>Incidencias (Notion)</h2><span class="nota">${l.length} registradas</span></div>
+    return `<div class="barra"><h2>Incidencias (Notion)</h2><span><span class="nota">${l.length} registradas · </span>
+      <button class="btn sec" id="cerrar-vencidas" title="Cierra las incidencias cuya visita del técnico ya ha pasado">Cerrar las que ya tuvieron visita</button></span></div>
+      <div id="aviso-cierre"></div>
       <div class="tabla"><table><thead><tr><th>ID</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Vivienda</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>
       ${l.map((i) => `<tr><td>${esc(i.id)}</td><td>${esc(i.titulo)}<div class="nota">${esc(i.descripcion)}</div></td><td>${esc(i.categoria)}</td>
         <td><span class="etiqueta ${esc(i.prioridad)}">${esc(i.prioridad)}</span></td><td>${esc(i.vivienda)}</td>
@@ -199,6 +203,17 @@ $("#pestanas").addEventListener("click", (e) => { if (e.target.dataset.v) mostra
 
 // procesar bandeja
 $("#vista").addEventListener("click", async (e) => {
+  if (e.target.id === "cerrar-vencidas") {
+    e.target.disabled = true;
+    const { trabajo } = await post("/api/incidencias/cerrar_vencidas");
+    const t = await esperar(trabajo);
+    const r = t.resultado || {};
+    await mostrar("incidencias");
+    $("#aviso-cierre").innerHTML = `<div class="correo">${r.error ? "No se pudo: " + esc(r.error) :
+      r.cerradas?.length ? "Cerradas: " + r.cerradas.map((c) => `<b>${esc(c.id)}</b> ${esc(c.titulo)} (visita ${esc(fmtFecha(c.visita))})`).join(" · ") :
+      "No hay incidencias abiertas con la visita ya pasada."}</div>`;
+    return;
+  }
   if (e.target.id === "marcar") {
     if (!confirm("¿Marcar todos los correos actuales como vistos? No se contestarán.")) return;
     await post("/api/bandeja/marcar_vistos");

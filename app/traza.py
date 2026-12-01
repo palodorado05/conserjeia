@@ -42,10 +42,11 @@ class Traza:
 
     # -- pasos -------------------------------------------------------------
     def llm(self, agente: str, tarea: str, tokens_in: int, tokens_out: int, ms: int,
-            think: bool, modelo: str, ok: bool = True, error: str | None = None) -> int:
+            think: bool, modelo: str, ok: bool = True, error: str | None = None, tokens_cache: int = 0) -> int:
         n = len(self.pasos) + 1
         paso = {"n": n, "tipo": "llm", "agente": agente, "tarea": tarea, "modelo": modelo,
-                "think": think, "tokens_in": tokens_in, "tokens_out": tokens_out, "ms": ms, "ok": ok}
+                "think": think, "tokens_in": tokens_in, "tokens_out": tokens_out, "tokens_cache": tokens_cache,
+                "ms": ms, "ok": ok}
         if error:
             paso["error"] = error
         self.pasos.append(paso)

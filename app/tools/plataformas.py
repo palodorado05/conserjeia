@@ -14,6 +14,7 @@ Herramientas lógicas (el nombre real en cada servidor MCP está en config.yaml 
   calendario.escribir (titulo, inicio, fin, descripcion) -> {id}
   notion.leer      (estado=None) -> [{id, titulo, categoria, prioridad, vivienda, estado, fecha, descripcion}]
   notion.escribir  (titulo, categoria, prioridad, vivienda, descripcion) -> {id}
+  notion.actualizar (page_id, estado, descripcion=None) -> {id}     (p. ej. cerrar tras la visita)
 """
 from __future__ import annotations
 
@@ -60,7 +61,7 @@ def caidas() -> set[str]:
 
 def llamar(agente: str, herramienta: str, **args):
     t = traza.actual()
-    permiso = "escritura" if herramienta.endswith(".escribir") else "lectura"
+    permiso = "lectura" if herramienta.endswith(".leer") else "escritura"
     plataforma = PLATAFORMA[herramienta.split(".")[0]]
     modo = cfg()["modo_plataformas"]
     comun = dict(agente=agente, herramienta=herramienta, permiso=permiso, plataforma=plataforma, modo=modo, args=args)
