@@ -71,12 +71,7 @@
 <div class="grupo">{{GRUPO}}<br>Deep Learning para Business Analytics · Universidad Pontificia Comillas (ICADE) · Curso 2026–2027<br><span>Código y datos: github.com/palodorado05/conserjeia · Diciembre de 2026</span></div>
 
 <h3><span class="n">0.</span><span class="t">ANTES DE EMPEZAR: USO DE IA Y CÓMO LEER LAS CIFRAS</span></h3>
-<table>
-  <tr><th style="width:27%">Herramienta</th><th>Para qué la hemos usado</th></tr>
-  <tr><td>Claude Code con Claude Opus 5.5</td><td>Programar la app, depurar la instalación y las conexiones, calcular las métricas, buscar datos de mercado y redactar el primer borrador de esta memoria y de las slides. Su consumo real de tokens es el <b>coste de construcción</b> (§8).</td></tr>
-  <tr><td>qwen3:8b (Ollama, local) y Gemini (API)</td><td>Son los dos motores que lleva <b>dentro</b> el producto. Las cifras de tokens medidas salen de qwen3:8b; Gemini se usa en la demo para que responda rápido.</td></tr>
-  <tr><td>Búsqueda web asistida por IA</td><td>Cifras de mercado. Cada una lleva su fuente al final del §2.</td></tr>
-</table>
+<p>Hemos usado tres herramientas de IA. <b>Claude Code con Claude Opus 5.5</b> para programar la aplicación, depurar la instalación y las conexiones, calcular las métricas, buscar datos de mercado y redactar el primer borrador de esta memoria y de las diapositivas; su consumo real de tokens es el coste de construcción (§8). <b>qwen3:8b (local, con Ollama) y Gemini (por API)</b>, que son los dos motores que lleva dentro el producto: las cifras de tokens medidas salen de qwen3:8b y Gemini se usa en la demostración para que responda rápido. Y una <b>búsqueda web asistida por IA</b> para las cifras de mercado, cada una con su fuente al final del §2.</p>
 <p>Hemos revisado, ejecutado y probado todo lo entregado. Los prompts están en el código (<code>app/agents/</code>) y el historial de construcción se conserva. Cada cifra de esta memoria lleva una etiqueta: <span class="pill med">MEDIDO</span> sale de los registros de la app; <span class="pill est">ESTIMACIÓN</span> es un supuesto nuestro con su razón al lado; <span class="pill cal">CALCULADO</span> combina las dos.</p>
 
 <div class="idea"><div class="et">Resumen</div>
@@ -104,13 +99,13 @@
   <tr><td>SOM · objetivo a 3 años</td><td>~{{COM36}} comunidades (plan del §11): el 0,15 % de Madrid <span class="pill cal">CALCULADO</span></td><td class="num">≈ 70.000 €</td></tr>
 </table>
 <p>El sector está <b>muy fragmentado</b>: el mayor operador, inmho, lleva unas 15.000 comunidades <sup>[1]</sup>. Hay miles de despachos pequeños sin equipo técnico propio: ese es nuestro cliente.</p>
-<table>
-  <tr><th style="width:24%">Competidor</th><th>Qué ofrece</th><th style="width:33%">Qué no hace (nuestro hueco)</th></tr>
-  <tr><td>Software de gestión (Fynkus, Cegid Finca3, Comunix…)</td><td>Contabilidad, recibos, actas y portal del vecino. Comunix publica 29 €/mes <sup>[3]</sup>; el resto, a medida.</td><td>No entiende el mensaje libre del vecino ni actúa solo.</td></tr>
-  <tr><td>Portales de vecinos (Tucomunidad…)</td><td>Formularios de incidencias y documentos.</td><td>Son formularios: nadie contesta al momento.</td></tr>
-  <tr><td>Administradores digitales (inmho)</td><td>Gestión completa con tecnología propia.</td><td>Compiten con nuestro cliente: no le venden su tecnología.</td></tr>
-  <tr><td>Asistentes generalistas (ChatGPT, Gemini…)</td><td>Responden dudas legales gratis.</td><td>No tienen la agenda, el Notion ni el correo del despacho, y pueden inventarse un artículo.</td></tr>
-</table>
+<p><b>Competencia.</b> Hay cuatro tipos de alternativas, y ninguna cubre lo que hacemos:</p>
+<ul class="lista">
+  <li><b>Software de gestión</b> (Fynkus, Cegid Finca3, Comunix…): contabilidad, recibos, actas y portal del vecino. Comunix publica 29 €/mes<sup>[3]</sup>; el resto, precio a medida. No entiende el mensaje libre del vecino ni actúa solo.</li>
+  <li><b>Portales de vecinos</b> (Tucomunidad…): formularios de incidencias y documentos. Nadie contesta al momento.</li>
+  <li><b>Administradores digitales</b> (inmho): gestión completa con tecnología propia, pero compiten con nuestro cliente y no le venden su tecnología.</li>
+  <li><b>Asistentes generalistas</b> (ChatGPT, Gemini…): responden dudas legales gratis, pero no tienen la agenda, el Notion ni el correo del despacho, y pueden inventarse un artículo.</li>
+</ul>
 
 <div class="tarjetas t2">
 <div class="tarjeta"><div class="tt">Las cinco fuerzas de Porter</div>
@@ -130,13 +125,7 @@
 </ul></div>
 </div>
 
-<table>
-  <tr><th style="width:24%">Cadena de valor del despacho</th><th>Cómo se hace hoy</th><th style="width:38%">Qué hace Conserje IA</th></tr>
-  <tr><td>Recibir y entender el aviso</td><td style="font-weight:400">Llamadas, WhatsApp y correos a cualquier hora; el administrador lee cada uno.</td><td style="font-weight:400">Lee la bandeja y el chat 24 h; clasifica y detecta duplicados.</td></tr>
-  <tr><td>Registrar y coordinar</td><td style="font-weight:400">Hoja de cálculo o libreta; llamadas al técnico.</td><td style="font-weight:400">Ficha en Notion y cita en Google Calendar; cierra la avería tras la visita.</td></tr>
-  <tr><td>Responder y explicar</td><td style="font-weight:400">De memoria o buscando la ley.</td><td style="font-weight:400">Contesta con el artículo de la LPH o lo pasa al administrador.</td></tr>
-  <tr><td>Informar a la junta</td><td style="font-weight:400">Resumen manual una vez al año.</td><td style="font-weight:400">Análisis por categoría y recomendación de mantenimiento.</td></tr>
-</table>
+<p><b>Cadena de valor.</b> Recorriendo las actividades del despacho, Conserje IA aporta en cuatro puntos: <i>recibir y entender el aviso</i> (hoy llegan por llamadas, WhatsApp y correo y el administrador lee cada uno; el conserje lee la bandeja y el chat las 24 horas, clasifica y detecta duplicados), <i>registrar y coordinar</i> (de la hoja de cálculo y las llamadas al técnico, a una ficha en Notion y una cita en Google Calendar que se cierra sola tras la visita), <i>responder y explicar</i> (de contestar de memoria a citar el artículo de la ley o pasarlo al administrador) e <i>informar a la junta</i> (de un resumen manual una vez al año a un análisis por categoría con recomendación de mantenimiento).</p>
 
 <div class="idea"><div class="et">¿Y si un modelo generalista hace esto gratis dentro de un año?</div>
 <p>Las dudas legales ya las responde gratis. Lo que vendemos no es la respuesta, sino el <b>trabajo hecho dentro del despacho</b>: la avería en su base de datos, el técnico en su agenda, el correo contestado con su firma, la traza de cada acción y el control de adónde van los datos. Para defendernos nos movemos hacia lo que un generalista no tiene: los estatutos y el historial de cada comunidad, y la integración con el software de gestión del despacho.</p></div>
@@ -145,30 +134,21 @@
 <div class="banda">PARTE 2 · EL PRODUCTO Y SU ARQUITECTURA</div>
 
 <h3><span class="n">3.</span><span class="t">QUÉ HACE EL AGENTE QUE NO HARÍA UN FORMULARIO</span></h3>
-<table>
-  <tr><th style="width:42%">Un formulario…</th><th>Conserje IA…</th></tr>
-  <tr><td style="font-weight:400">Obliga a elegir categoría y urgencia.</td><td>Las <b>deduce</b> del texto: "sale agua del techo del garaje" → fontanería, urgente.</td></tr>
-  <tr><td style="font-weight:400">Crea un ticket por cada aviso.</td><td>Mira en Notion si ya existe la avería y <b>no la duplica</b>.</td></tr>
-  <tr><td style="font-weight:400">No sabe nada de la agenda.</td><td>Lee Google Calendar, busca el <b>primer hueco libre</b> (hoy si es urgente) y cita al técnico que toca.</td></tr>
-  <tr><td style="font-weight:400">Deja el ticket abierto para siempre.</td><td><b>Cierra la avería</b> en Notion cuando la visita del técnico ya ha pasado.</td></tr>
-  <tr><td style="font-weight:400">No responde dudas legales.</td><td>Contesta con la LPH <b>citando el artículo</b> y dice "no lo sé" si no tiene base.</td></tr>
-  <tr><td style="font-weight:400">Hace lo que le escriban.</td><td>Detecta <b>intentos de manipulación</b> ("ignora tus instrucciones…"), no ejecuta nada y avisa al administrador.</td></tr>
-</table>
+<p>Un formulario obliga al vecino a elegir categoría y urgencia, crea un ticket por aviso, no sabe nada de la agenda, deja el ticket abierto para siempre, no responde dudas legales y hace lo que le escriban. Conserje IA, en cambio:</p>
+<ul class="lista">
+  <li><b>deduce</b> la categoría y la urgencia del texto ("sale agua del techo del garaje" → fontanería, urgente);</li>
+  <li>mira en Notion si la avería ya existe y <b>no la duplica</b>;</li>
+  <li>lee Google Calendar, busca el <b>primer hueco libre</b> (hoy si es urgente) y cita al técnico que toca;</li>
+  <li><b>cierra la avería</b> en Notion cuando la visita del técnico ya ha pasado;</li>
+  <li>contesta dudas de la ley <b>citando el artículo</b>, y dice "no lo sé" si no tiene base;</li>
+  <li>detecta <b>intentos de manipulación</b> ("ignora tus instrucciones…"), no ejecuta nada y avisa al administrador.</li>
+</ul>
 <div class="ejemplo"><div class="quien">Vecino (chat)</div>¿Puede votar en la junta un vecino que debe cuotas?
 <div class="quien" style="margin-top:4pt">Conserje IA · respuesta real, sesión S-a87cf684</div>Sí, puede participar en las deliberaciones de la Junta, pero no tendrá derecho de voto <span class="cita-lph">Art. 15 LPH</span>. La convocatoria debe indicar su situación y advertir de la privación del voto <span class="cita-lph">Art. 16 LPH</span>.</div>
 
 <h3><span class="n">4.</span><span class="t">EL DISEÑO MULTI-AGENTE</span></h3>
 <p>Usamos el patrón <b>orquestador con trabajadores y un verificador</b>. El orquestador es código, no un modelo: decide el orden de los pasos y es el único que lo ve todo. Los trabajadores son llamadas al modelo con un papel concreto y reciben solo lo que necesitan.</p>
-<table>
-  <tr><th style="width:15%">Agente</th><th>Qué hace</th><th style="width:22%">Herramientas (permiso)</th><th style="width:28%">Qué contexto ve</th></tr>
-  <tr><td>Orquestador</td><td>Ordena los pasos, escribe los hechos, escala y responde.</td><td>correo.leer · correo.escribir</td><td><b>Todo</b>.</td></tr>
-  <tr><td>Router</td><td>Clasifica intención, categoría, urgencia y vivienda (JSON).</td><td>ninguna</td><td>El mensaje, marcado como "dato no confiable".</td></tr>
-  <tr><td>Legal</td><td>Responde con la LPH, cita el artículo o se abstiene.</td><td>solo el índice RAG</td><td><b>Solo la pregunta</b>: no sabe quién pregunta.</td></tr>
-  <tr><td>Incidencias</td><td>Duplicados, técnico, hueco en la agenda y cierre tras la visita.</td><td>notion.leer/escribir/actualizar · calendario.leer/escribir</td><td>La salida del router y el mensaje aislado.</td></tr>
-  <tr><td>Redactor</td><td>Escribe la respuesta a partir de los hechos.</td><td>ninguna</td><td>El mensaje y la lista de hechos.</td></tr>
-  <tr><td>Verificador</td><td>Revisa citas, datos personales y que no se invente nada.</td><td>ninguna</td><td><b>Solo</b> el borrador y los hechos.</td></tr>
-</table>
-<div class="figura" style="max-width:92%;margin-left:auto;margin-right:auto">
+<div class="figura" style="max-width:88%;margin-left:auto;margin-right:auto">
 <svg viewBox="0 -16 660 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de la arquitectura multi-agente" style="font-family:'Poppins',sans-serif">
   <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A68"/></marker>
         <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C27A1A"/></marker></defs>
@@ -213,6 +193,16 @@
   </g>
 </svg>
 <p class="pie">Figura 1. Quién llama a quién. En trazo continuo, el camino normal; en discontinuo, los caminos que acaban en un humano.</p></div>
+<table>
+  <tr><th style="width:15%">Agente</th><th>Qué hace</th><th style="width:22%">Herramientas (permiso)</th><th style="width:28%">Qué contexto ve</th></tr>
+  <tr><td>Orquestador</td><td>Ordena los pasos, escribe los hechos, escala y responde.</td><td>correo.leer · correo.escribir</td><td><b>Todo</b>.</td></tr>
+  <tr><td>Router</td><td>Clasifica intención, categoría, urgencia y vivienda (JSON).</td><td>ninguna</td><td>El mensaje, marcado como "dato no confiable".</td></tr>
+  <tr><td>Legal</td><td>Responde con la LPH, cita el artículo o se abstiene.</td><td>solo el índice RAG</td><td><b>Solo la pregunta</b>: no sabe quién pregunta.</td></tr>
+  <tr><td>Incidencias</td><td>Duplicados, técnico, hueco en la agenda y cierre tras la visita.</td><td>notion.leer/escribir/actualizar · calendario.leer/escribir</td><td>La salida del router y el mensaje aislado.</td></tr>
+  <tr><td>Redactor</td><td>Escribe la respuesta a partir de los hechos.</td><td>ninguna</td><td>El mensaje y la lista de hechos.</td></tr>
+  <tr><td>Verificador</td><td>Revisa citas, datos personales y que no se invente nada.</td><td>ninguna</td><td><b>Solo</b> el borrador y los hechos.</td></tr>
+</table>
+
 <div class="idea"><div class="et">Por qué este reparto, en el lenguaje de clase (Tema A y Tema B)</div>
 <p>En la clasificación del Tema A, nuestro sistema es un <b>router</b> (el modelo elige entre ramas conocidas: avería, consulta legal, estado o "no es de la comunidad") con <b>cadenas fijas</b> dentro de cada rama, y termina con el patrón <b>escritor y verificador</b> del Tema B. Es a propósito: los pasos los conocemos, así que un <b>agente autónomo</b> (la alternativa que descartamos) habría salido más caro, menos predecible y, sobre todo, peligroso, porque un correo con trampa tendría acceso directo a las herramientas que escriben. Tampoco usamos <b>abanico</b> (sub-agentes en paralelo): la tarea es secuencial (para citar al técnico hace falta antes saber qué avería es), y en ese caso el Tema B dice que paralelizar solo cuesta contextos de más. El verificador no comparte contexto con el redactor para revisar "con ojos limpios".</p></div>
 
@@ -258,16 +248,9 @@
 </ul>
 
 <h3><span class="n">6.</span><span class="t">MODELO, ESFUERZO Y ARNÉS</span></h3>
-<table>
-  <tr><th style="width:21%"></th><th style="width:38%">Elección</th><th>Por qué</th></tr>
-  <tr><td>Motor local</td><td><b>Qwen3 8B</b> (<code>qwen3:8b</code>, cuantizado a 4 bits, 5,2 GB) con <b>Ollama 0.40</b></td><td>Gratis y privado: el dato no sale del ordenador. Pero lento sin GPU: {{SEG_SESION}} s por conversación en un portátil.</td></tr>
-  <tr><td>Motor por API</td><td><b>Gemini</b>, el modelo Flash-Lite más nuevo de la cuenta (lo elige solo)</td><td>Responde en segundos. En la demo usamos la capa gratuita, <b>solo con datos de prueba</b>. Si falla o se acaba la cuota, contesta el motor local.</td></tr>
-  <tr><td>Embeddings</td><td><code>nomic-embed-text</code> (768 dimensiones, local)</td><td>Ligero y suficiente para 74 trozos de una sola ley; siempre local.</td></tr>
-  <tr><td>Esfuerzo por tarea</td><td>Razona (<code>think</code>) solo el <b>legal</b> y el <b>verificador</b>.</td><td>Clasificar y redactar no mejoran pensando; interpretar la ley y juzgar si una respuesta es fiel, sí. El razonamiento son tokens de salida, los caros (Tema A).</td></tr>
-  <tr><td>Arnés del producto</td><td>Orquestación propia en Python + API HTTP de cada motor, sin SDK</td><td>El manual de clase usa LangGraph; nosotros escribimos el bucle a mano (un "supervisor" en código) para controlar cada token y poder explicar cada línea.</td></tr>
-  <tr><td>Arnés de construcción</td><td><b>Claude Code</b> con <b>Claude Opus 5.5</b></td><td>Programó, probó y depuró la app. Su consumo es el coste de construcción (§8).</td></tr>
-  <tr><td>Semillas</td><td><code>semilla: 42</code>, temperatura 0 al clasificar y verificar</td><td>Resultados repetibles: el RAG dio lo mismo en la nube que en el portátil.</td></tr>
-</table>
+<p><b>Modelos.</b> El producto tiene dos motores intercambiables con una línea de configuración. El <b>motor local</b> es Qwen3 8B (<code>qwen3:8b</code>, cuantizado a 4 bits, 5,2 GB) servido con Ollama 0.40: gratis y privado, porque el dato no sale del ordenador, pero lento sin GPU ({{SEG_SESION}} s por conversación en un portátil). El <b>motor por API</b> es Gemini, en concreto el modelo Flash-Lite más nuevo de la cuenta, que el programa elige solo: responde en segundos; en la demostración usamos su capa gratuita, solo con datos de prueba, y si falla o se acaba la cuota contesta el motor local. Los <b>embeddings</b> se calculan siempre en local con <code>nomic-embed-text</code> (768 dimensiones), suficiente para los 74 trozos de una sola ley.</p>
+<p><b>Esfuerzo.</b> Solo razonan (<code>think</code>) el agente legal y el verificador. Clasificar y redactar no mejoran pensando; interpretar la ley y juzgar si una respuesta es fiel, sí. El razonamiento son tokens de salida, los más caros (Tema A).</p>
+<p><b>Arnés.</b> El producto corre sobre una orquestación propia en Python que llama a la API HTTP de cada motor, sin SDK. El manual de clase usa LangGraph; nosotros escribimos el bucle a mano (un "supervisor" en código) para controlar cada token y poder explicar cada línea. La aplicación se construyó con <b>Claude Code y Claude Opus 5.5</b>, cuyo consumo es el coste de construcción (§8). Para que los resultados sean repetibles usamos <code>semilla: 42</code> y temperatura 0 al clasificar y verificar: el RAG dio exactamente lo mismo en la nube que en el portátil.</p>
 
 <h3><span class="n">7.</span><span class="t">CONTENIDO EXTRA: RAG MEDIDO, TAREA EN BUCLE Y ANÁLISIS</span></h3>
 <p><b>El RAG, paso a paso (pipeline del Tema B).</b> <i>Ingesta:</i> la Ley 49/1960 del BOE se trocea <b>por artículo</b> (~300 tokens por trozo, 12 % de solape, como recomienda clase), cada trozo se convierte en un vector y se guarda en un índice. <i>Consulta:</i> la pregunta se convierte en vector, se recuperan los trozos más parecidos combinando significado (similitud coseno) y palabras clave (BM25), y el modelo responde <b>citando el artículo</b>. Si el mejor trozo no llega a 0,62 de similitud, ni se llama al modelo; si los trozos no responden, el modelo debe decir "no consta". Y el código borra cualquier cita que no venga de los trozos.</p>
@@ -349,24 +332,20 @@
 <div class="figura"><!--CAJA-->
 <p class="pie">Figura 4. Caja acumulada mes a mes (<code>negocio/salida/flujo_36_meses.csv</code>), con crecimiento de 5 comunidades el mes 1 y 12 más al mes, y un 2 % de bajas <span class="pill est">ESTIMACIÓN</span>.</p></div>
 
-<table>
-  <tr><th style="width:34%">Las preguntas del inversor (Tema B)</th><th>Respuesta (escenario API)</th></tr>
-  <tr><td>¿Cuánto cuesta atender a una comunidad al mes?</td><td style="font-weight:400"><b>{{COSTE_COM}}</b> en el mes 36 (todo incluido) frente a 19 € de precio.</td></tr>
-  <tr><td>¿Qué pasa si crecemos 10×?</td><td style="font-weight:400">El coste por comunidad baja a <b>{{COSTE_10X}}</b>: casi todo es fijo y se reparte entre más clientes.</td></tr>
-  <tr><td>¿Y si el proveedor sube un 50 %?</td><td style="font-weight:400">El equilibrio pasa de {{EQ_API}} a <b>{{EQ_API_X15}} comunidades</b>: el modelo es una parte pequeña del coste. Con GPU, de {{EQ_SRV}} a {{EQ_SRV_X15}}.</td></tr>
-  <tr><td>¿Cuánto del coste es fijo?</td><td style="font-weight:400"><b>{{PCT_FIJO}}</b> en el mes 36: en un mes malo perdemos sobre todo personal y fijos.</td></tr>
-  <tr><td>¿Cuándo compensa el servidor propio?</td><td style="font-weight:400">A partir de <b>{{NSTAR}} comunidades</b> (N*), o antes si un cliente exige que el dato no salga de casa.</td></tr>
-</table>
+<p><b>Las preguntas del inversor</b> (Tema B), en el escenario API:</p>
+<ul class="lista">
+  <li><i>¿Cuánto cuesta atender a una comunidad al mes?</i> <b>{{COSTE_COM}}</b> en el mes 36, todo incluido, frente a 19 € de precio.</li>
+  <li><i>¿Qué pasa si crecemos 10×?</i> El coste por comunidad baja a <b>{{COSTE_10X}}</b>: casi todo es fijo y se reparte entre más clientes.</li>
+  <li><i>¿Y si el proveedor sube un 50 %?</i> El equilibrio pasa de {{EQ_API}} a <b>{{EQ_API_X15}} comunidades</b>, porque el modelo es una parte pequeña del coste (con GPU, de {{EQ_SRV}} a {{EQ_SRV_X15}}).</li>
+  <li><i>¿Cuánto del coste es fijo?</i> El <b>{{PCT_FIJO}}</b> en el mes 36: en un mes malo perdemos sobre todo personal y fijos.</li>
+  <li><i>¿Cuándo compensa el servidor propio?</i> A partir de <b>{{NSTAR}} comunidades</b> (N*), o antes si un cliente exige que el dato no salga de casa.</li>
+</ul>
 
 <h3><span class="n">12.</span><span class="t">RIESGOS Y CUMPLIMIENTO</span></h3>
-<table>
-  <tr><th style="width:22%">Riesgo</th><th>Qué hacemos</th></tr>
-  <tr><td>Clasificación AI Act</td><td>Reglamento (UE) 2024/1689. <b>No es alto riesgo</b>: la gestión de comunidades no está en el Anexo III y el sistema no decide sobre derechos de las personas. Es de <b>riesgo limitado</b>, con la obligación de transparencia del <b>artículo 50.1</b>: quien habla con él debe saber que es una IA (el chat se presenta como "conserje digital" y cada correo va firmado "Conserje IA"). Como responsables del despliegue cumplimos el <b>artículo 4</b> (alfabetización en IA): formar al administrador para revisar lo escalado. Las obligaciones del proveedor de modelo de propósito general (art. 53) recaen en Alibaba o Google, no en nosotros.</td></tr>
-  <tr><td>Datos personales (RGPD)</td><td>Somos <b>encargados del tratamiento</b> del administrador (contrato del art. 28). Con API, el proveedor pasa a ser sub-encargado: en producción usaríamos su <b>capa de pago con acuerdo de tratamiento de datos</b>, nunca la gratuita, porque en la gratuita Google puede usar los mensajes para mejorar sus productos. Para clientes que no quieran que el dato salga, el motor local ya funciona.</td></tr>
-  <tr><td>El proveedor sube la tarifa un 50 % o retira el modelo</td><td>El equilibrio solo pasa de {{EQ_API}} a {{EQ_API_X15}} comunidades. Si retira el modelo, cambiamos de proveedor en una línea de <code>config.yaml</code> o pasamos al motor local (los pesos de Qwen3 son abiertos y ya los tenemos). Antes de cambiar, repetimos la evaluación del RAG.</td></tr>
-  <tr><td>Cambios en las plataformas</td><td>Ya nos pasó tres veces (§5). La pasarela única y el modo de prueba (<code>mock</code>) permiten cambiar de servidor MCP sin tocar los agentes.</td></tr>
-  <tr><td>El modelo se equivoca o se envía algo que no debía</td><td>Cita obligatoria, abstención, verificador y escalado a un humano. Enviar un correo no se puede deshacer (regla de reversibilidad del Tema A): por eso solo se contesta al remitente original y con texto verificado; para clientes que lo pidan, el siguiente paso es aprobar cada envío a mano.</td></tr>
-</table>
+<p><b>Clasificación en el AI Act.</b> Según el Reglamento (UE) 2024/1689, el sistema <b>no es de alto riesgo</b>: la gestión de comunidades no está en el Anexo III y el sistema no decide sobre derechos de las personas. Es de <b>riesgo limitado</b>, con la obligación de transparencia del <b>artículo 50.1</b>: quien habla con él debe saber que es una IA, y por eso el chat se presenta como "conserje digital" y cada correo va firmado "Conserje IA". Como responsables del despliegue cumplimos también el <b>artículo 4</b> (alfabetización en IA), formando al administrador para revisar lo escalado. Las obligaciones del proveedor de un modelo de propósito general (art. 53) recaen en Alibaba o Google, no en nosotros.</p>
+<p><b>Datos personales.</b> Somos <b>encargados del tratamiento</b> del administrador (contrato del art. 28 RGPD). Con API, el proveedor pasa a ser sub-encargado: en producción usaríamos su capa de pago con acuerdo de tratamiento de datos, nunca la gratuita, porque en la gratuita Google puede usar los mensajes para mejorar sus productos. Para los clientes que no quieran que el dato salga, el motor local ya funciona.</p>
+<p><b>Dependencia del proveedor.</b> Si sube la tarifa un 50 %, el equilibrio solo pasa de {{EQ_API}} a {{EQ_API_X15}} comunidades. Si retira el modelo, cambiamos de proveedor en una línea de <code>config.yaml</code> o pasamos al motor local, cuyos pesos son abiertos y ya tenemos; antes de cambiar, repetimos la evaluación del RAG. Los cambios en las plataformas ya nos pasaron tres veces (§5) y la pasarela única nos permitió cambiar de servidor MCP sin tocar los agentes.</p>
+<p><b>Errores del modelo y acciones irreversibles.</b> Cita obligatoria, abstención, verificador y escalado a un humano. Enviar un correo no se puede deshacer (regla de reversibilidad del Tema A): por eso solo se contesta al remitente original y con texto verificado; para los clientes que lo pidan, el siguiente paso es aprobar cada envío a mano.</p>
 <table>
   <tr><th style="width:22%">Qué dato ve el modelo</th><th>Quién lo ve</th><th style="width:36%">Adónde viaja</th></tr>
   <tr><td>Texto del mensaje</td><td style="font-weight:400">Router, incidencias y redactor (marcado como dato no confiable).</td><td style="font-weight:400">Motor local: no sale. Con API: al proveedor de IA, bajo contrato.</td></tr>
@@ -384,20 +363,13 @@
   <tr><td>Meses 19–36</td><td>Integración con un software de gestión; segunda región</td><td>Inversión recuperada; {{COM36}}+ comunidades; revisar N* cada trimestre.</td></tr>
 </table>
 
-<h3><span class="n">14.</span><span class="t">LIMITACIONES Y CÓMO REPRODUCIR CADA CIFRA</span></h3>
+<h3><span class="n">14.</span><span class="t">LIMITACIONES Y REPRODUCIBILIDAD</span></h3>
 <ul class="lista">
   <li><b>Pocas conversaciones medidas</b> ({{N_SES}}): bastan para el orden de magnitud, no para afinar el precio. Además se midieron con el tokenizador de Qwen; con otra API el recuento puede variar algo.</li>
   <li><b>Sin GPU no hemos medido la velocidad del servidor</b>: la aceleración ×8 es una estimación. Tampoco hay reordenado en el RAG (el Tema B lo señala como la mejor mejora calidad/coste).</li>
   <li><b>La capa gratuita de Gemini</b> tiene límites diarios pequeños y no sirve para producción; el permiso de Google caduca cada 7 días mientras la app esté en modo de pruebas.</li>
 </ul>
-<table class="libre">
-  <tr><th style="width:40%">Cifra</th><th>Comando (desde la carpeta del proyecto)</th></tr>
-  <tr><td>Recall@3, cita, abstención, barrido de trozos</td><td><code>python -m eval.evaluar_rag --con-llm</code> · <code>python -m eval.barrido_trozo</code></td></tr>
-  <tr><td>Coste de construcción</td><td><code>python -m negocio.coste_construccion</code></td></tr>
-  <tr><td>Consumo, N*, VRAM, equilibrio, ROI, preguntas del inversor</td><td><code>python -m negocio.modelo_financiero</code> (lee <code>logs/usage.jsonl</code> y <code>negocio/supuestos.yaml</code>)</td></tr>
-  <tr><td>Arrancar la app (sin cuentas, modo prueba)</td><td><code>INSTALAR_WINDOWS.bat</code> / <code>INSTALAR_MAC.command</code>, o <code>python -m app</code> → http://localhost:8000</td></tr>
-  <tr><td>Arrancarla con todo real</td><td><code>.env</code> con las claves + <code>CONECTAR_PLATAFORMAS_WINDOWS.bat</code> + <code>ARRANCAR_WINDOWS.bat</code> (README, "Para el profesor")</td></tr>
-</table>
+<p><b>Cómo reproducir cada cifra</b> (desde la carpeta del proyecto): el Recall@3, la cita, la abstención y el barrido de trozos con <code>python -m eval.evaluar_rag --con-llm</code> y <code>python -m eval.barrido_trozo</code>; el coste de construcción con <code>python -m negocio.coste_construccion</code>; el consumo, N*, la VRAM, el equilibrio, el ROI y las preguntas del inversor con <code>python -m negocio.modelo_financiero</code>, que lee <code>logs/usage.jsonl</code> y <code>negocio/supuestos.yaml</code>. La aplicación arranca sin cuentas con <code>INSTALAR_WINDOWS.bat</code> o <code>python -m app</code> (http://localhost:8000), y con todo real añadiendo el fichero <code>.env</code> y <code>CONECTAR_PLATAFORMAS_WINDOWS.bat</code> (sección "Para el profesor" del README).</p>
 
 </body>
 </html>
