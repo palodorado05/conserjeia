@@ -80,6 +80,25 @@ temperatura 0 en las tareas de clasificación y verificación.
 
 ---
 
+### Para el profesor: probarlo todo en real (Gemini + Outlook + Calendar + Notion)
+
+El grupo os enviará en privado:
+
+- el fichero `.env` con las claves de las cuentas de prueba;
+- el acceso a `conserjeIAdeep@outlook.com` y `conserjeIAdeep@gmail.com` (o lo introducimos delante de vosotros).
+
+Pasos en Windows:
+
+1. Descargar el ZIP de este repositorio y extraerlo.
+2. Copiar el `.env` dentro de la carpeta.
+3. Doble clic en `INSTALAR_WINDOWS.bat` (3-5 min con Gemini) y cerrarlo cuando abra el navegador.
+4. Doble clic en `CONECTAR_PLATAFORMAS_WINDOWS.bat`. Pide entrar una vez en Outlook (un código en
+   microsoft.com/devicelogin) y en Google con las cuentas del conserje. Al final deben salir 6 + 3 líneas "OK".
+5. Doble clic en `ARRANCAR_WINDOWS.bat`. Arriba debe poner "Gemini · …" y "MCP: cuentas reales".
+
+Después, cualquier correo enviado a `conserjeIAdeep@outlook.com` se procesa en la pestaña Bandeja. Las
+incidencias aparecen en Notion y las visitas en el Google Calendar de la cuenta del conserje.
+
 ## 2. Qué hace el agente que no haría un formulario
 
 | Un formulario… | Conserje IA… |

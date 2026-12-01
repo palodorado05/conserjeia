@@ -34,7 +34,15 @@ REM ---- 3. Arrancar Ollama y descargar modelos ----
 echo [3/6] Arrancando Ollama y descargando modelos (la primera vez tarda)...
 start "" /min "%OLLAMA%" serve
 timeout /t 5 /nobreak >nul
-"%OLLAMA%" pull qwen3:8b
+REM Con Gemini como motor (LLM_PROVEEDOR=gemini en .env) no hace falta el modelo grande de 5 GB:
+REM solo el de embeddings (274 MB) para la busqueda en la ley.
+set "USA_GEMINI="
+if exist .env findstr /R /C:"^LLM_PROVEEDOR=gemini" .env >nul && set "USA_GEMINI=1"
+if defined USA_GEMINI (
+    echo        Motor: Gemini. Se descarga solo el modelo pequeno de busqueda.
+) else (
+    "%OLLAMA%" pull qwen3:8b
+)
 "%OLLAMA%" pull nomic-embed-text
 
 REM ---- 4. Entorno de Python ----

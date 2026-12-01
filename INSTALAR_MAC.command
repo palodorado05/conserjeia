@@ -30,7 +30,12 @@ echo "[2/6] Python listo."
 # ---- 3. Modelos ----
 echo "[3/6] Descargando modelos (la primera vez tarda)..."
 for i in 1 2 3 4 5 6 7 8 9 10; do "$OLLAMA" list >/dev/null 2>&1 && break; sleep 2; done
-"$OLLAMA" pull qwen3:8b
+# Con Gemini como motor (LLM_PROVEEDOR=gemini en .env) no hace falta el modelo grande de 5 GB
+if [ -f .env ] && grep -q "^LLM_PROVEEDOR=gemini" .env; then
+  echo "       Motor: Gemini. Se descarga solo el modelo pequeño de búsqueda."
+else
+  "$OLLAMA" pull qwen3:8b
+fi
 "$OLLAMA" pull nomic-embed-text
 
 # ---- 4. Entorno de Python ----
