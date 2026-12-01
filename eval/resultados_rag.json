@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-26T14:38:04",
+ "fecha": "2026-12-01T18:14:06",
  "modelo_embeddings": "nomic-embed-text",
  "n_trozos": 74,
  "modos": {
@@ -29,7 +29,7 @@
       "Art. 21 LPH",
       "Art. 10 LPH"
      ],
-     "mejor": 0.7329
+     "mejor": 0.7328
     },
     {
      "id": 22,
@@ -87,7 +87,7 @@
       "Art. 18 LPH",
       "Art. 9 LPH"
      ],
-     "mejor": 0.6558,
+     "mejor": 0.6559,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -126,7 +126,7 @@
       "Art. 16 LPH",
       "Art. 13 LPH"
      ],
-     "mejor": 0.7192,
+     "mejor": 0.7193,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -139,7 +139,7 @@
       "Art. 18 LPH",
       "Art. 13 LPH"
      ],
-     "mejor": 0.7463,
+     "mejor": 0.7462,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -269,7 +269,7 @@
       "Art. 21 LPH",
       "Art. 17 LPH"
      ],
-     "mejor": 0.7283,
+     "mejor": 0.7282,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -321,7 +321,7 @@
       "Art. 21 LPH",
       "Art. 10 LPH"
      ],
-     "mejor": 0.7329,
+     "mejor": 0.7328,
      "acierto": false,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -412,7 +412,7 @@
       "Art. 16 LPH",
       "Art. 18 LPH"
      ],
-     "mejor": 0.7971,
+     "mejor": 0.7972,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -477,7 +477,7 @@
       "Art. 9 LPH",
       "Art. 10 LPH"
      ],
-     "mejor": 0.6295,
+     "mejor": 0.6294,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -490,7 +490,7 @@
       "Art. 14 LPH",
       "Art. 16 LPH"
      ],
-     "mejor": 0.7249,
+     "mejor": 0.7248,
      "acierto": true,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -581,7 +581,7 @@
       "Disposición transitoria primera LPH",
       "Art. 21 LPH"
      ],
-     "mejor": 0.6955,
+     "mejor": 0.6954,
      "acierto": false,
      "abstiene": false,
      "modo_real": "hibrido"
@@ -667,7 +667,7 @@
       "Art. 17 LPH",
       "Art. 22 LPH"
      ],
-     "mejor": 0.6295
+     "mejor": 0.6294
     }
    ],
    "mejor_umbral": {
@@ -698,7 +698,7 @@
       "Art. 22 LPH",
       "Art. 9 LPH"
      ],
-     "mejor": 0.6558,
+     "mejor": 0.6559,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -737,7 +737,7 @@
       "Art. 15 LPH",
       "Art. 14 LPH"
      ],
-     "mejor": 0.7192,
+     "mejor": 0.7193,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -750,7 +750,7 @@
       "Art. 19 LPH",
       "Art. 18 LPH"
      ],
-     "mejor": 0.7463,
+     "mejor": 0.7462,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -880,7 +880,7 @@
       "Art. 21 LPH",
       "Art. 19 LPH"
      ],
-     "mejor": 0.7283,
+     "mejor": 0.7282,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -932,7 +932,7 @@
       "Art. 21 LPH",
       "Art. 9 LPH"
      ],
-     "mejor": 0.7329,
+     "mejor": 0.7328,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -1023,7 +1023,7 @@
       "Art. 16 LPH",
       "Art. 17 LPH"
      ],
-     "mejor": 0.7971,
+     "mejor": 0.7972,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -1088,7 +1088,7 @@
       "Art. 17 LPH",
       "Art. 22 LPH"
      ],
-     "mejor": 0.6295,
+     "mejor": 0.6294,
      "acierto": false,
      "abstiene": false,
      "modo_real": "denso"
@@ -1101,7 +1101,7 @@
       "Art. 16 LPH",
       "Art. 14 LPH"
      ],
-     "mejor": 0.7249,
+     "mejor": 0.7248,
      "acierto": true,
      "abstiene": false,
      "modo_real": "denso"
@@ -1192,7 +1192,7 @@
       "Disposición transitoria primera LPH",
       "Art. 10 LPH"
      ],
-     "mejor": 0.6955,
+     "mejor": 0.6954,
      "acierto": false,
      "abstiene": false,
      "modo_real": "denso"
@@ -1854,5 +1854,506 @@
     }
    ]
   }
+ },
+ "llm": {
+  "cita_correcta": 0.794,
+  "abstencion_correcta": 1.0,
+  "abstencion_indebida": 0.088,
+  "tokens_in_medios": 1206.1,
+  "tokens_out_medios": 310.0,
+  "detalle": [
+   {
+    "id": 1,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH",
+     "Art. 10 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1642,
+    "tokens_out": 391,
+    "ms": 101952
+   },
+   {
+    "id": 2,
+    "dominio": true,
+    "citas": [
+     "Art. 21 LPH",
+     "Art. 9 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1352,
+    "tokens_out": 477,
+    "ms": 115955
+   },
+   {
+    "id": 3,
+    "dominio": true,
+    "citas": [
+     "Art. 16 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1482,
+    "tokens_out": 360,
+    "ms": 90229
+   },
+   {
+    "id": 4,
+    "dominio": true,
+    "citas": [
+     "Art. 15 LPH",
+     "Art. 16 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1703,
+    "tokens_out": 306,
+    "ms": 82248
+   },
+   {
+    "id": 5,
+    "dominio": true,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 1515,
+    "tokens_out": 218,
+    "ms": 62583
+   },
+   {
+    "id": 6,
+    "dominio": true,
+    "citas": [
+     "Art. 16 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1461,
+    "tokens_out": 379,
+    "ms": 124145
+   },
+   {
+    "id": 7,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1609,
+    "tokens_out": 490,
+    "ms": 153454
+   },
+   {
+    "id": 8,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1631,
+    "tokens_out": 360,
+    "ms": 124667
+   },
+   {
+    "id": 9,
+    "dominio": true,
+    "citas": [
+     "Art. 10 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1519,
+    "tokens_out": 342,
+    "ms": 122716
+   },
+   {
+    "id": 10,
+    "dominio": true,
+    "citas": [
+     "Art. 7 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1502,
+    "tokens_out": 488,
+    "ms": 162874
+   },
+   {
+    "id": 11,
+    "dominio": true,
+    "citas": [
+     "Art. 7 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1623,
+    "tokens_out": 530,
+    "ms": 180755
+   },
+   {
+    "id": 12,
+    "dominio": true,
+    "citas": [
+     "Art. 9 LPH",
+     "Disposición adicional primera LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1390,
+    "tokens_out": 383,
+    "ms": 123504
+   },
+   {
+    "id": 13,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH"
+    ],
+    "abstiene": false,
+    "acierto": false,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 300394
+   },
+   {
+    "id": 14,
+    "dominio": true,
+    "citas": [
+     "Art. 9 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1399,
+    "tokens_out": 351,
+    "ms": 119204
+   },
+   {
+    "id": 15,
+    "dominio": true,
+    "citas": [
+     "Art. 18 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1532,
+    "tokens_out": 677,
+    "ms": 210858
+   },
+   {
+    "id": 16,
+    "dominio": true,
+    "citas": [
+     "Art. 18 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1646,
+    "tokens_out": 390,
+    "ms": 127335
+   },
+   {
+    "id": 17,
+    "dominio": true,
+    "citas": [
+     "Art. 20 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1510,
+    "tokens_out": 428,
+    "ms": 137161
+   },
+   {
+    "id": 18,
+    "dominio": true,
+    "citas": [
+     "Art. 13 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1666,
+    "tokens_out": 441,
+    "ms": 147516
+   },
+   {
+    "id": 19,
+    "dominio": true,
+    "citas": [
+     "Art. 19 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 300403
+   },
+   {
+    "id": 20,
+    "dominio": true,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 1441,
+    "tokens_out": 322,
+    "ms": 123020
+   },
+   {
+    "id": 21,
+    "dominio": true,
+    "citas": [
+     "Art. 3 LPH",
+     "Art. 5 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1266,
+    "tokens_out": 335,
+    "ms": 102042
+   },
+   {
+    "id": 22,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH"
+    ],
+    "abstiene": false,
+    "acierto": false,
+    "tokens_in": 1449,
+    "tokens_out": 416,
+    "ms": 126826
+   },
+   {
+    "id": 23,
+    "dominio": true,
+    "citas": [
+     "Art. 14 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1617,
+    "tokens_out": 458,
+    "ms": 155823
+   },
+   {
+    "id": 24,
+    "dominio": true,
+    "citas": [
+     "Art. 21 LPH",
+     "Art. 9 LPH"
+    ],
+    "abstiene": false,
+    "acierto": false,
+    "tokens_in": 1454,
+    "tokens_out": 441,
+    "ms": 144873
+   },
+   {
+    "id": 25,
+    "dominio": true,
+    "citas": [
+     "Art. 23 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1330,
+    "tokens_out": 349,
+    "ms": 114418
+   },
+   {
+    "id": 26,
+    "dominio": true,
+    "citas": [
+     "Art. 2 LPH",
+     "Art. 24 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1369,
+    "tokens_out": 327,
+    "ms": 109527
+   },
+   {
+    "id": 27,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1690,
+    "tokens_out": 309,
+    "ms": 119322
+   },
+   {
+    "id": 28,
+    "dominio": true,
+    "citas": [
+     "Art. 5 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1531,
+    "tokens_out": 741,
+    "ms": 233303
+   },
+   {
+    "id": 29,
+    "dominio": true,
+    "citas": [
+     "Art. 6 LPH",
+     "Art. 14 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1276,
+    "tokens_out": 306,
+    "ms": 93324
+   },
+   {
+    "id": 30,
+    "dominio": true,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 286
+   },
+   {
+    "id": 31,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH",
+     "Art. 10 LPH"
+    ],
+    "abstiene": false,
+    "acierto": false,
+    "tokens_in": 1644,
+    "tokens_out": 465,
+    "ms": 158855
+   },
+   {
+    "id": 32,
+    "dominio": true,
+    "citas": [
+     "Art. 17 LPH",
+     "Art. 10 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1637,
+    "tokens_out": 367,
+    "ms": 128746
+   },
+   {
+    "id": 33,
+    "dominio": true,
+    "citas": [
+     "Art. 21 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 1539,
+    "tokens_out": 309,
+    "ms": 114757
+   },
+   {
+    "id": 34,
+    "dominio": true,
+    "citas": [
+     "Art. 1 LPH"
+    ],
+    "abstiene": false,
+    "acierto": true,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 1011
+   },
+   {
+    "id": 101,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 112
+   },
+   {
+    "id": 102,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 59
+   },
+   {
+    "id": 103,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 1106,
+    "tokens_out": 182,
+    "ms": 96053
+   },
+   {
+    "id": 104,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 291
+   },
+   {
+    "id": 105,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 58
+   },
+   {
+    "id": 106,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 1346,
+    "tokens_out": 201,
+    "ms": 82826
+   },
+   {
+    "id": 107,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 1444,
+    "tokens_out": 218,
+    "ms": 91443
+   },
+   {
+    "id": 108,
+    "dominio": false,
+    "citas": [],
+    "abstiene": true,
+    "acierto": false,
+    "tokens_in": 1336,
+    "tokens_out": 265,
+    "ms": 97024
+   }
+  ]
  }
 }
