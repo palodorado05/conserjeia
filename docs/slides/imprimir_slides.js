@@ -5,7 +5,7 @@ const path = require('path');
 (async () => {
   const [entrada, salida, capturas] = process.argv.slice(2);
   const navegador = await chromium.launch();
-  const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 } });
+  const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 });
   await pagina.goto('file://' + path.resolve(entrada), { waitUntil: 'networkidle' });
   await pagina.evaluate(() => document.fonts.ready);
   await pagina.pdf({ path: salida, width: '1280px', height: '720px', printBackground: true, preferCSSPageSize: true });

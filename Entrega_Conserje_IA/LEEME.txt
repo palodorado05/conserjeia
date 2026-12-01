@@ -1,0 +1,22 @@
+CONSERJE IA - CARPETA DE ENTREGA
+================================
+
+1_Memoria.docx ........ La memoria en Word, para editarla (se abre también en Google Docs).
+1_Memoria.pdf ......... La misma memoria en PDF: es la que se entrega (10 páginas).
+
+2_Slides.pdf .......... Las diapositivas del pitch de 5 minutos (8 diapositivas).
+2_Slides.pptx ......... Las mismas en PowerPoint. Cada diapositiva lleva el guion en las NOTAS DEL ORADOR
+                        (en modo presentador se ve el texto mientras se habla).
+
+3_Guion_pitch.docx/pdf  Qué dice cada persona y cuánto tarda (unos 1:40 cada una).
+
+4_Preguntas_defensa.docx/pdf
+                        48 preguntas probables del profesor, con la respuesta para decir en voz alta
+                        y con qué tema del curso se relaciona.
+
+Notas
+- En Word la memoria ocupa alguna página más que en el PDF porque cambia la fuente; el PDF es el bueno.
+- Si cambiáis una cifra en Word, cambiadla también en el PDF, o pedid que se regenere todo desde el
+  código (todas las cifras salen de los ficheros del proyecto: python docs/entrega/construir.py).
+- Las diapositivas del .pptx son imágenes (para que se vean exactamente igual); el texto se edita en
+  docs/slides/slides.html.
