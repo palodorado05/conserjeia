@@ -1,0 +1,69 @@
+<body>
+<h1>GUION DEL PITCH — CONSERJE IA</h1>
+<div class="subtitulo">5 minutos · 3 personas · 8 diapositivas (slides.pdf)<br>Unos 230 palabras por persona: a ritmo tranquilo, 1 minuto y 40 segundos cada una</div>
+
+<h3><span class="n">0.</span><span class="t">REPARTO Y TIEMPOS</span></h3>
+<table>
+  <tr><th style="width:18%">Quién</th><th style="width:18%">Diapositivas</th><th class="num" style="width:14%">Tiempo</th><th>De qué habla</th></tr>
+  <tr><td>{{P1}}</td><td style="font-weight:400">1 · 2 · 3</td><td class="num">0:00 – 1:40</td><td style="font-weight:400">Quiénes somos, el problema y qué hace el producto.</td></tr>
+  <tr><td>{{P2}}</td><td style="font-weight:400">4 · 5</td><td class="num">1:40 – 3:20</td><td style="font-weight:400">Cómo funciona por dentro y qué hemos medido.</td></tr>
+  <tr><td>{{P3}}</td><td style="font-weight:400">6 · 7 · 8</td><td class="num">3:20 – 5:00</td><td style="font-weight:400">Costes, negocio, cumplimiento y cierre.</td></tr>
+</table>
+<div class="idea"><div class="et">Tres consejos</div>
+<p><b>1.</b> No leáis: llevad esto aprendido en ideas, no palabra por palabra. Las frases en <b>negrita</b> son las que conviene decir tal cual. <b>2.</b> Cada uno termina pasando la palabra al siguiente: queda natural y no se pierde tiempo. <b>3.</b> Ensayadlo con cronómetro al menos dos veces; si os pasáis, recortad los ejemplos, nunca las cifras.</p></div>
+
+<div class="banda">{{P1}} · 1 MINUTO 40 SEGUNDOS</div>
+
+<h3><span class="n">1</span><span class="t">PORTADA · 10 SEGUNDOS</span></h3>
+<div class="ejemplo">Buenos días. Somos {{GRUPO_FRASE}} y os presentamos <b>Conserje IA: un equipo de agentes que atiende a los vecinos de una comunidad y, sobre todo, hace el trabajo.</b></div>
+
+<h3><span class="n">2</span><span class="t">EL PROBLEMA · 40 SEGUNDOS</span></h3>
+<div class="ejemplo">Empecemos por el problema. En España hay alrededor de <b>un millón de comunidades de propietarios</b>, y casi todas las lleva un administrador de fincas. En Madrid, <b>cada administrador lleva unas sesenta comunidades</b>.<br><br>
+¿Y en qué se le va el día? En mensajes pequeños: "hay una gotera", "¿cómo va lo del ascensor?", "¿puede votar el vecino que no paga?". Cada uno le obliga a leer, mirar la agenda, llamar al técnico y contestar… y no lo cobra aparte.<br><br>
+<b>Nuestro cliente es ese administrador: nos paga 19 euros al mes por comunidad.</b> Y quien lo usa es el vecino, que recibe respuesta en segundos, también a las once de la noche.</div>
+<p class="nota-guion">Señalad los tres números grandes mientras los decís.</p>
+
+<h3><span class="n">3</span><span class="t">LA SOLUCIÓN · 50 SEGUNDOS</span></h3>
+<div class="ejemplo">¿Qué hace Conserje IA? <b>No es un formulario.</b> El vecino escribe como le escribiría a una persona, por el chat o por correo.<br><br>
+El sistema entiende que es, por ejemplo, una fuga urgente; mira en Notion si ya estaba avisada, para no duplicarla; busca el primer hueco libre en Google Calendar y cita al fontanero; contesta al vecino; y cuando el técnico ya ha ido, <b>cierra la avería solo</b>.<br><br>
+Si le preguntan por la ley, responde citando el artículo. Este es un ejemplo real: el vecino que debe cuotas puede ir a la junta, pero no votar, <b>artículo 15</b>. Y si no lo sabe, como cuánto se paga de IBI, <b>no se lo inventa: se lo pasa al administrador</b>.<br><br>
+{{P2N}} os cuenta cómo está hecho por dentro.</div>
+<p class="nota-guion">Recorred con la mano las cinco cajas de izquierda a derecha.</p>
+
+<div class="banda">{{P2}} · 1 MINUTO 40 SEGUNDOS</div>
+
+<h3><span class="n">4</span><span class="t">CÓMO FUNCIONA · 55 SEGUNDOS</span></h3>
+<div class="ejemplo">Por dentro hay <b>un orquestador, que es código y no un modelo, y cinco agentes</b>, cada uno con un papel. Un <b>router</b> que clasifica el mensaje; un <b>agente legal</b> que busca en la ley; un <b>agente de incidencias</b>, que es el único que puede tocar Notion y el calendario; un <b>redactor</b>; y un <b>verificador</b> que revisa la respuesta antes de enviarla, sin ver la conversación, para no heredar los errores.<br><br>
+En el lenguaje de clase, es <b>un router con cadenas fijas y el patrón escritor-verificador</b>. No usamos un agente autónomo porque conocemos los pasos, y así es más barato, más predecible y más seguro.<br><br>
+Está conectado por <b>MCP a tres plataformas reales: Outlook, Google Calendar y Notion</b>, leyendo y escribiendo. Y tiene barandilla: <b>el agente que lee el texto del vecino no puede actuar</b>, y lo importante, como a quién se escribe, lo decide el código.</div>
+<p class="nota-guion">Señalad en el diagrama: vecino → barandilla → orquestador → los tres trabajadores → redactor → verificador → Outlook.</p>
+
+<h3><span class="n">5</span><span class="t">LO QUE HEMOS MEDIDO · 45 SEGUNDOS</span></h3>
+<div class="ejemplo">Y lo hemos medido. <b>El buscador encuentra el artículo correcto el {{RECALL3_DICHO}} de las veces</b> entre los tres primeros, y el agente legal completo cita bien en el {{CITA_DICHA}}. Una conversación gasta de media unos <b>2.300 tokens</b>.<br><br>
+Esta es una traza real con las tres cuentas: <b>las llamadas a las herramientas tardan menos de tres segundos en total</b>; el resto es el modelo, sobre todo el verificador, que razona. Un correo con trampa, "ignora tus instrucciones", se bloquea con <b>cero tokens y cero acciones</b>. Y si Notion se cae, no escribe a ciegas: avisa y escala a un humano.<br><br>
+{{P3N}}, ¿cuánto cuesta todo esto?</div>
+
+<div class="banda">{{P3}} · 1 MINUTO 40 SEGUNDOS</div>
+
+<h3><span class="n">6</span><span class="t">COSTES · 35 SEGUNDOS</span></h3>
+<div class="ejemplo">Poco en inteligencia artificial y bastante en personas. <b>El modelo nos cuesta unos {{API_COM_DICHO}} por comunidad al mes por API</b>, y <b>construir la aplicación con Claude Code nos costó {{CONSTRUCCION_DICHO}}</b>, medidos. Lo caro es la persona que lo mantiene: casi la mitad del gasto mensual.<br><br>
+Y nos hicimos la pregunta del Tema A: ¿API o una GPU propia? <b>La GPU solo compensa a partir de unas {{NSTAR_DICHO}} comunidades</b>, así que arrancamos con API.</div>
+
+<h3><span class="n">7</span><span class="t">PLAN DE NEGOCIO · 35 SEGUNDOS</span></h3>
+<div class="ejemplo">Cobramos 19 euros por comunidad. <b>Con {{EQ_API}} comunidades no perdemos dinero</b>, <b>recuperamos la inversión en el mes {{MES_REC}}</b> y a los tres años la caja es <b>{{ROI_DICHO}} veces lo que hay que poner</b>, unos {{NEC_DICHO}}.<br><br>
+Y es robusto: si el proveedor sube un 50 %, el equilibrio apenas se mueve, de {{EQ_API}} a {{EQ_API_X15}} comunidades, porque el modelo es una parte pequeña del coste.</div>
+
+<h3><span class="n">8</span><span class="t">CUMPLIMIENTO Y CIERRE · 30 SEGUNDOS</span></h3>
+<div class="ejemplo">Sobre cumplimiento: según el AI Act es un sistema de <b>riesgo limitado</b>, y cumplimos el <b>artículo 50</b> porque el vecino sabe que habla con una IA. Con los datos, somos encargados del tratamiento y en producción usaríamos una API de pago con acuerdo de datos. Si se equivoca, cita, dice "no lo sé" y escala a un humano.<br><br>
+<b>Nuestro siguiente paso es un piloto con cinco comunidades. Muchas gracias; ¿alguna pregunta?</b></div>
+
+<h3><span class="n">+</span><span class="t">SI OS PIDEN LA DEMO (FUERA DE LOS 5 MINUTOS)</span></h3>
+<ol class="lista">
+  <li>Antes de entrar: <code>ARRANCAR_WINDOWS</code> con el <code>.env</code> real (arriba: "Gemini" y "MCP: cuentas reales"), y Notion y Google Calendar abiertos en otras dos pestañas.</li>
+  <li>En el chat: <i>"Hay una fuga de agua en el garaje, encima de la plaza 14"</i>. Al terminar, recargad Notion y Calendar: aparecen la avería y la visita.</li>
+  <li>Pedid al profesor que escriba desde su móvil a <b>conserjeIAdeep@outlook.com</b> → "Procesar bandeja" → le llega la respuesta.</li>
+  <li>Pestaña <b>Trazas</b>: enseñad "mcp", los permisos (lectura/escritura) y los tokens de cada paso.</li>
+  <li>Plan B si falla internet: el modo prueba (sin cuentas) funciona igual y la traza real está en la memoria (§5).</li>
+</ol>
+</body>
+</html>

@@ -21,22 +21,37 @@ viviendas_por_comunidad: 30     # ESTIMACIÓN: tamaño típico de comunidad urba
 sesiones_por_vivienda_mes: 1.5  # ESTIMACIÓN: avisos/consultas al mes por vivienda
 # -> sesiones/comunidad/mes = 45
 
-# --- Servidor (modelo abierto qwen3:8b servido con Ollama/vLLM) ----------------
+# --- Dos formas de servir el modelo (Tema A: "API o servidor propio") -----------
+# El producto funciona con las dos (config.yaml -> llm.proveedor). El modelo financiero calcula ambas.
+escenario_principal: api        # api | servidor  -> el que se usa para el plan a 3 años
+
+# Escenario API: pagar por token a un proveedor (con contrato de tratamiento de datos, capa de pago)
+api:
+  nombre: "Claude Haiku 4.5 por API (precio de la tabla del Tema A, 2-oct-2026)"
+  usd_mtok_entrada: 1.00        # referencia de clase para tareas de clasificar/extraer; Gemini Flash-Lite de pago suele ser más barato
+  usd_mtok_salida: 5.00
+  # Nota: la capa GRATUITA de Gemini se usa solo en la demo (datos de prueba): no es un plan de negocio
+
+# Escenario servidor: qwen3:8b propio en una GPU alquilada 24x7
 gpu:
   nombre: "NVIDIA L4 24 GB (nube, bajo demanda)"
-  vram_gb: 24                   # qwen3:8b Q4 ocupa ~5-6 GB: cabe con margen para KV-cache
+  vram_gb: 24
   eur_hora: 0.75                # ESTIMACIÓN: precio de mercado de una L4 bajo demanda
   horas_mes: 730                # 24x7
   concurrencia: 4               # ESTIMACIÓN: peticiones simultáneas sin degradar latencia
   utilizacion_objetivo: 0.5     # ESTIMACIÓN: no se puede ir al 100 % (picos de mañana)
-# Duración de una sesión en GPU: se MIDE en CPU/portátil pero en GPU es más rápida; usamos un factor:
-aceleracion_gpu_vs_medido: 8    # ESTIMACIÓN: L4 vs la máquina donde se midió (ajustad si medís en GPU)
+aceleracion_gpu_vs_medido: 8    # ESTIMACIÓN: una L4 frente al portátil/CPU donde se midió
+# VRAM con la fórmula del Tema A:  VRAM ≈ P·b·(1+ρ) + k·L·c
+vram_formula:
+  P_miles_millones: 8.2         # parámetros de qwen3:8b
+  b_bytes_por_parametro: 0.5    # cuantizado a 4 bits (Q4_K_M)
+  rho: 0.15                     # overhead del runtime (Tema A)
+  k_mb_por_1000_tokens: 320     # caché KV por cada 1.000 tokens (valor de referencia del Tema A)
+  L_miles_tokens: 8             # contexto servido (num_ctx = 8192)
+  c_simultaneas: 4              # = concurrencia
 
-# Alternativa: el mismo consumo de tokens por API cerrada (para comparar)
-alternativa_api:
-  nombre: "Claude Haiku 5.5 por API"
-  usd_mtok_entrada: 0.10
-  usd_mtok_salida: 0.50
+# Personal (Tema B: "la partida más grande es una persona, no una API")
+personal_mlops_usd_mes: 1238    # 1/4 de un perfil MLOps (presupuesto de referencia del Tema B), en los dos escenarios
 
 # --- Ingresos ------------------------------------------------------------------
 precio_comunidad_mes_eur: 19    # ESTIMACIÓN: ~0,63 €/vivienda/mes; las gestorías cobran 8-15 €/vivienda/mes por administrar

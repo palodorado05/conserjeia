@@ -64,15 +64,29 @@ def evaluar_llm(preguntas) -> dict:
     """Agente legal completo: ¿cita un artículo correcto? ¿se abstiene fuera de dominio?"""
     from app.agents import legal
     from app import traza
+    # Se guarda tras cada pregunta y se retoma si se corta (en un portátil sin GPU tarda horas)
+    parcial = ruta("eval/resultados_llm_parcial.jsonl")
+    hechas = {}
+    if parcial.exists():
+        for l in parcial.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                f = json.loads(l)
+                hechas[f["id"]] = f
     filas = []
     for p in preguntas:
+        if p["id"] in hechas:
+            filas.append(hechas[p["id"]])
+            continue
         with traza.sesion("eval") as t:
             r = legal.responder(p["pregunta"])
             s = t.cerrar()
-        filas.append({"id": p["id"], "dominio": bool(p["esperado"]), "citas": r["citas"],
-                      "abstiene": r["abstiene"], "acierto": bool(set(r["citas"]) & set(p["esperado"])),
-                      "tokens_in": s["tokens_in"], "tokens_out": s["tokens_out"], "ms": s["duracion_ms"]})
-        print(f"  [{p['id']}] abst={r['abstiene']} citas={r['citas']}")
+        f = {"id": p["id"], "dominio": bool(p["esperado"]), "citas": r["citas"],
+             "abstiene": r["abstiene"], "acierto": bool(set(r["citas"]) & set(p["esperado"])),
+             "tokens_in": s["tokens_in"], "tokens_out": s["tokens_out"], "ms": s["duracion_ms"]}
+        filas.append(f)
+        with open(parcial, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(f) + "\n")
+        print(f"  [{p['id']}] abst={r['abstiene']} citas={r['citas']}", flush=True)
     dom = [f for f in filas if f["dominio"]]
     fuera = [f for f in filas if not f["dominio"]]
     return {"cita_correcta": round(np.mean([f["acierto"] for f in dom]), 3),

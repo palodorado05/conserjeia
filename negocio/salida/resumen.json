@@ -1,0 +1,53 @@
+{
+ "medido": {
+  "n_sesiones": 12,
+  "in": 1627.4166666666667,
+  "out": 653.0833333333334,
+  "in_mediana": 1435.0,
+  "out_mediana": 564.5,
+  "llm_por_sesion": 3.6666666666666665,
+  "seg_llm": 169.36183333333335
+ },
+ "ses_mes": 45.0,
+ "api_sesion_eur": 0.0045014066666666675,
+ "gpu_mes_eur": 547.5,
+ "vram_gb": 14.954999999999998,
+ "capacidad_gpu": 248273.1744952375,
+ "n_star_sesiones": 121628.64645273845,
+ "n_star_comunidades": 2702.8588100608545,
+ "precio": 19,
+ "fijos": 600,
+ "personal_eur": 1138.96,
+ "inversion": 3020.76,
+ "construccion_eur": 20.76,
+ "principal": "api",
+ "escenarios": {
+  "api": {
+   "mes_beneficio": 13,
+   "mes_recupera": 27,
+   "necesidad": 17158.255065370337,
+   "caja_final": 25901.824549164343,
+   "roi": 1.5095838388275695,
+   "pct_fijo_final": 0.6897897659658866,
+   "equilibrio": 93,
+   "margen": 18.7974367,
+   "equilibrio_x15": 94,
+   "coste_comunidad_10x": 3.117865762181202,
+   "coste_comunidad_1x": 8.222439660795825
+  },
+  "servidor": {
+   "mes_beneficio": 16,
+   "mes_recupera": 34,
+   "necesidad": 24471.474729685448,
+   "caja_final": 7452.900718281362,
+   "roi": 0.30455462127260036,
+   "pct_fijo_final": 0.7606320691949434,
+   "equilibrio": 121,
+   "margen": 19.0,
+   "equilibrio_x15": 135,
+   "coste_comunidad_10x": 3.0937316548170375,
+   "coste_comunidad_1x": 9.804305283757337
+  }
+ },
+ "comunidades_mes36": 306.6
+}

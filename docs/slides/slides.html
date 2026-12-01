@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Conserje IA · Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --marino:#1F3A68; --marino2:#2C4A7A; --oro:#E3BE79; --oro-claro:#FBEFD5; --beige:#FDF3E0; --crema:#FFFBF3;
+          --azul-claro:#E9EFF8; --tinta:#262A33; --gris:#6B7280; --azul:#2F5D9E; --ambar:#C27A1A; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Lora', Georgia, serif; color: var(--tinta); background: #fff; }
+  .s { width: 1280px; height: 720px; position: relative; overflow: hidden; break-after: page; padding: 56px 72px 48px; background: #fff; }
+  .s:last-child { break-after: auto; }
+  .cab { position: absolute; top: 22px; right: 40px; font: 400 13px 'Poppins', sans-serif; color: var(--gris); }
+  .pie { position: absolute; bottom: 20px; left: 72px; right: 72px; display: flex; justify-content: space-between; font: 400 13px 'Poppins', sans-serif; color: var(--gris); border-top: 1px solid var(--oro); padding-top: 8px; }
+  .quien { color: var(--marino2); font-weight: 600; }
+  h2 { font: 600 38px/1.2 'Poppins', sans-serif; color: var(--marino); margin: 0 0 8px; }
+  .sub { font: 400 21px/1.45 'Lora', serif; color: #3c4250; margin: 0 0 26px; }
+  .et { display: inline-block; background: var(--oro-claro); font: 500 15px 'Poppins', sans-serif; color: var(--marino2); padding: 4px 12px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 18px; }
+  .grande { display: grid; gap: 18px; }
+  .num { background: var(--marino); color: #fff; padding: 22px 20px 18px; text-align: center; }
+  .num .v { display: block; font: 700 46px/1.05 'Poppins', sans-serif; }
+  .num .l { display: block; font: 400 16px/1.35 'Poppins', sans-serif; margin-top: 8px; color: #dbe3f0; }
+  .num.claro { background: var(--azul-claro); color: var(--marino); }
+  .num.claro .l { color: #3c4a66; }
+  .num.oro { background: var(--beige); color: #6b4a12; border: 1px solid var(--oro); }
+  .num.oro .l { color: #6b4a12; }
+  .lista { font: 400 21px/1.5 'Lora', serif; margin: 0; padding-left: 26px; }
+  .lista li { margin-bottom: 10px; }
+  .caja { background: var(--crema); border: 1px solid var(--oro); padding: 18px 22px; font: 400 19px/1.45 'Lora', serif; }
+  .caja .tt { font: 600 15px 'Poppins', sans-serif; color: var(--marino); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .idea { background: var(--azul-claro); padding: 16px 22px; font: 400 20px/1.45 'Lora', serif; }
+  .idea b { color: var(--marino); }
+  table { border-collapse: collapse; width: 100%; font: 400 18px/1.35 'Lora', serif; }
+  th { background: var(--beige); border: 1px solid var(--oro); padding: 9px 12px; text-align: left; font-weight: 700; }
+  td { border: 1px solid var(--oro); padding: 9px 12px; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .flujo { display: flex; align-items: stretch; gap: 10px; margin: 8px 0 22px; }
+  .paso { flex: 1; background: var(--crema); border: 1px solid var(--oro); padding: 14px 12px; text-align: center; font: 500 16px/1.35 'Poppins', sans-serif; color: var(--marino); }
+  .paso .ico { font-size: 30px; display: block; margin-bottom: 6px; }
+  .flecha { align-self: center; font: 600 26px 'Poppins'; color: var(--oro); }
+  .chat { background: var(--azul-claro); padding: 14px 20px; font: 400 18px/1.45 'Lora', serif; border-left: 4px solid var(--marino); }
+  .chat .q { font: 600 13px 'Poppins', sans-serif; color: var(--marino2); text-transform: uppercase; letter-spacing: .05em; }
+  .cita { display: inline-block; background: #fff; color: #234B82; font: 600 14px 'Poppins', sans-serif; padding: 1px 8px; border-radius: 4px; }
+  svg { width: 100%; height: auto; }
+  .portada { background: var(--marino); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 72px 96px; }
+  .portada h1 { font: 700 72px/1.05 'Poppins', sans-serif; margin: 0 0 18px; }
+  .portada .lema { font: 400 30px/1.4 'Lora', serif; color: #dbe3f0; margin-bottom: 40px; max-width: 900px; }
+  .portada .datos { font: 400 18px/1.6 'Poppins', sans-serif; color: #b8c5dc; border-top: 2px solid var(--oro); padding-top: 18px; }
+  .logo { width: 84px; height: 84px; margin-bottom: 28px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .med { font: 500 12px 'Poppins'; background: #E3EDF9; color: #234B82; padding: 2px 8px; border-radius: 10px; vertical-align: 3px; }
+  .estp { font: 500 12px 'Poppins'; background: #FCE9C8; color: #8A5610; padding: 2px 8px; border-radius: 10px; vertical-align: 3px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="s portada">
+  <svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M9 26V12l7-5 7 5v14h-5v-7h-4v7z" fill="#1F3A68"/></svg>
+  <h1>Conserje IA</h1>
+  <div class="lema">Un equipo de agentes que atiende a los vecinos de una comunidad <b style="color:#fff">y hace el trabajo</b>: apunta la avería, cita al técnico, contesta y cita la ley.</div>
+  <div class="datos">{{GRUPO}}<br>Deep Learning para Business Analytics · Comillas ICADE · 2026–2027</div>
+</section>
+
+<!-- 2 · EL PROBLEMA -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">El problema</span>
+  <h2>Cada administrador de fincas lleva unas 60 comunidades</h2>
+  <p class="sub">Y su día se le va en mensajes pequeños que no cobra: "hay una gotera", "¿cómo va lo del ascensor?", "¿puede votar el vecino que no paga?".</p>
+  <div class="grande" style="grid-template-columns:repeat(3,1fr)">
+    <div class="num"><span class="v">≈1 millón</span><span class="l">de comunidades de propietarios en España <span class="estp">estimación</span></span></div>
+    <div class="num"><span class="v">≈60</span><span class="l">comunidades por administrador en Madrid (3.500 para 200.000)</span></div>
+    <div class="num claro"><span class="v">90–270 €</span><span class="l">cobra al mes por una comunidad de 30 viviendas</span></div>
+  </div>
+  <div class="idea" style="margin-top:28px"><b>Quién paga:</b> el administrador de fincas, 19 € al mes por comunidad. <b>Quién lo usa:</b> el vecino, que recibe respuesta en segundos, también a las once de la noche.</div>
+  <div class="pie"><span class="quien">{{P1}}</span><span>Fuentes: idealista (CEO de inmho), Colegio de Administradores de Fincas de Madrid, UNIR</span></div>
+</section>
+
+<!-- 3 · LA SOLUCIÓN -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">La solución</span>
+  <h2>No es un formulario: hace el trabajo de principio a fin</h2>
+  <div class="flujo">
+    <div class="paso"><span class="ico">✉️</span>El vecino escribe<br><span style="font-weight:400;color:#555">por chat o a Outlook</span></div><div class="flecha">→</div>
+    <div class="paso"><span class="ico">🧭</span>Entiende qué pasa<br><span style="font-weight:400;color:#555">fontanería, urgente</span></div><div class="flecha">→</div>
+    <div class="paso"><span class="ico">📋</span>Apunta la avería<br><span style="font-weight:400;color:#555">en Notion, sin duplicar</span></div><div class="flecha">→</div>
+    <div class="paso"><span class="ico">📅</span>Cita al técnico<br><span style="font-weight:400;color:#555">primer hueco en Calendar</span></div><div class="flecha">→</div>
+    <div class="paso"><span class="ico">✅</span>Contesta y, tras la visita,<br><span style="font-weight:400;color:#555">cierra la avería</span></div>
+  </div>
+  <div class="dos">
+    <div class="chat"><div class="q">Vecino</div>¿Puede votar en la junta un vecino que debe cuotas?
+      <div class="q" style="margin-top:8px">Conserje IA · respuesta real</div>Puede participar en la Junta, pero no tendrá derecho de voto <span class="cita">Art. 15 LPH</span>. La convocatoria debe advertírselo <span class="cita">Art. 16 LPH</span>.</div>
+    <div class="caja"><div class="tt">Y si no lo sabe…</div>"¿Cuánto se paga de IBI en Madrid?" → <b>"No lo encuentro en la ley; se lo paso al administrador"</b>. No se inventa nada.</div>
+  </div>
+  <div class="pie"><span class="quien">{{P1}}</span><span>Demo en directo con las cuentas reales</span></div>
+</section>
+
+<!-- 4 · CÓMO FUNCIONA -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">Cómo funciona</span>
+  <h2>Un orquestador, cinco agentes y tres plataformas reales</h2>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start">
+    <div>{{DIAGRAMA}}</div>
+    <div>
+      <ul class="lista" style="font-size:19px">
+        <li><b>Router + cadenas fijas + escritor y verificador</b> (Tema A y B): conocemos los pasos, así que no hace falta un agente autónomo.</li>
+        <li><b>3 MCP con lectura y escritura:</b> Outlook, Google Calendar y Notion.</li>
+        <li><b>Barandilla:</b> quien lee el texto del vecino no puede actuar; el destinatario y las fechas los decide el código.</li>
+        <li><b>Dos motores:</b> Gemini (rápido) y qwen3:8b local (privado, de respaldo).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span class="quien">{{P2}}</span><span>Código: github.com/palodorado05/conserjeia</span></div>
+</section>
+
+<!-- 5 · LO QUE HEMOS MEDIDO -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">Lo que hemos medido</span>
+  <h2>Funciona, y lo podemos demostrar con datos</h2>
+  <div class="grande" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+    <div class="num"><span class="v">{{RECALL3}}</span><span class="l">el buscador encuentra el artículo correcto (Recall@3)</span></div>
+    <div class="num"><span class="v">{{CITA_LLM}}</span><span class="l">de respuestas legales con la cita correcta</span></div>
+    <div class="num"><span class="v">{{TOK_SESION}}</span><span class="l">tokens por conversación de media</span></div>
+    <div class="num claro"><span class="v">0</span><span class="l">tokens y 0 acciones ante un correo trampa</span></div>
+  </div>
+  <table>
+    <tr><th>Traza real (cuentas reales, portátil sin GPU)</th><th class="n">Tokens</th><th class="n">Tiempo</th></tr>
+    <tr><td>Router clasifica · Incidencias lee y escribe en Notion y Calendar</td><td class="n">850</td><td class="n">31 s</td></tr>
+    <tr><td>Redactor escribe · Verificador revisa (razonando)</td><td class="n">1.424</td><td class="n">107 s</td></tr>
+    <tr><td>Las 5 llamadas a herramientas MCP juntas</td><td class="n">—</td><td class="n">2,8 s</td></tr>
+  </table>
+  <p class="sub" style="margin:14px 0 0;font-size:18px">Si Notion se cae, no escribe a ciegas: avisa al vecino y escala al administrador. Todo queda en la traza.</p>
+  <div class="pie"><span class="quien">{{P2}}</span><span><span class="med">medido</span> 34 preguntas anotadas + 8 fuera de tema · sesión S-687407ba</span></div>
+</section>
+
+<!-- 6 · COSTES -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">Costes</span>
+  <h2>El modelo cuesta céntimos; lo caro es la persona</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start">
+    <div>
+      <div class="grande" style="grid-template-columns:1fr 1fr;margin-bottom:18px">
+        <div class="num claro"><span class="v">{{API_COM}}</span><span class="l">de modelo por comunidad y mes (API)</span></div>
+        <div class="num claro"><span class="v">{{CONSTRUCCION}}</span><span class="l">nos costó construirlo (Claude Code, medido)</span></div>
+      </div>
+      <table style="font-size:16px">
+        <tr><th>Un mes (mes 36)</th><th class="n">€/mes</th><th class="n">%</th></tr>
+        {{PRESUPUESTO_CORTO}}
+      </table>
+    </div>
+    <div>
+      <div style="font:600 16px Poppins;color:#1F3A68;margin-bottom:4px">¿API o GPU propia? (Tema A: N* = servidor ÷ coste por consulta)</div>
+      {{NSTAR_SVG}}
+      <div class="idea" style="font-size:17px;margin-top:8px">La GPU solo compensa a partir de <b>{{NSTAR}} comunidades</b>. Arrancamos con API; el motor local queda para clientes que no quieran que el dato salga.</div>
+    </div>
+  </div>
+  <div class="pie"><span class="quien">{{P3}}</span><span><span class="med">medido</span> tokens · <span class="estp">estimación</span> precios, GPU y personal (¼ MLOps, Tema B)</span></div>
+</section>
+
+<!-- 7 · NEGOCIO -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">Plan de negocio</span>
+  <h2>19 € por comunidad y en equilibrio con {{EQ_API}} comunidades</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:30px;align-items:start">
+    <div class="grande" style="grid-template-columns:1fr 1fr">
+      <div class="num"><span class="v">{{EQ_API}}</span><span class="l">comunidades para no perder dinero</span></div>
+      <div class="num"><span class="v">mes {{MES_REC}}</span><span class="l">se recupera la inversión</span></div>
+      <div class="num oro"><span class="v">{{NEC_API}}</span><span class="l">hay que poner en el peor momento</span></div>
+      <div class="num oro"><span class="v">{{ROI_API}}</span><span class="l">vuelve en 3 años ({{CAJA_API}} de caja)</span></div>
+    </div>
+    <div>{{CAJA_SVG}}
+      <div class="idea" style="font-size:17px;margin-top:6px"><b>Si el proveedor sube un 50 %:</b> el equilibrio pasa de {{EQ_API}} a {{EQ_API_X15}} comunidades. <b>Si crecemos 10×:</b> el coste por comunidad baja de {{COSTE_COM}} a {{COSTE_10X}}.</div>
+    </div>
+  </div>
+  <div class="pie"><span class="quien">{{P3}}</span><span><span class="estp">estimación</span> precio, crecimiento (+12 comunidades/mes) y bajas (2 %)</span></div>
+</section>
+
+<!-- 8 · CUMPLIMIENTO Y CIERRE -->
+<section class="s">
+  <div class="cab">Conserje IA</div>
+  <span class="et">Cumplimiento y riesgos</span>
+  <h2>Riesgo limitado, datos bajo control y un humano al final</h2>
+  <div class="dos" style="gap:22px">
+    <div class="caja"><div class="tt">AI Act (Reglamento UE 2024/1689)</div><b>No es alto riesgo</b> (no está en el Anexo III). Es de <b>riesgo limitado</b>: <b>art. 50.1</b>, el vecino sabe que habla con una IA ("Conserje IA"). <b>Art. 4</b>: formamos al administrador para revisar lo escalado.</div>
+    <div class="caja"><div class="tt">Datos (RGPD)</div>Somos <b>encargados del tratamiento</b> (art. 28). En producción, API de pago con acuerdo de datos, nunca la gratuita. El agente legal no sabe quién pregunta. Las claves nunca van en el prompt.</div>
+    <div class="caja"><div class="tt">Si el proveedor sube precios o retira el modelo</div>+50 % → equilibrio de {{EQ_API}} a {{EQ_API_X15}}. Cambiamos de proveedor en una línea o pasamos al modelo local, que ya funciona.</div>
+    <div class="caja"><div class="tt">Si el modelo se equivoca</div>Cita obligatoria, "no lo sé", verificador y escalado a un humano. Error real declarado: citó el Art. 22 en vez del 21.</div>
+  </div>
+  <div class="idea" style="margin-top:20px"><b>Próximos pasos:</b> piloto con 5 comunidades (≥ 80 % de avisos bien clasificados) → estatutos en el RAG (Recall@3 ≥ 90 %) → {{EQ_API}} comunidades → integración con el software del despacho.</div>
+  <div class="pie"><span class="quien">{{P3}}</span><span>Gracias · ¿preguntas?</span></div>
+</section>
+
+</body>
+</html>
