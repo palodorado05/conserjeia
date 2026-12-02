@@ -89,7 +89,10 @@ def frase(texto: str) -> str:
     for s in SIGLAS:
         t = re.sub(r"(?<![\wáéíóúñ])" + re.escape(s.lower()) + r"(?![\wáéíóúñ])", s if s != "ACT" else "Act", t)
     t = t[:1].upper() + t[1:]
-    return t.replace("Tema a", "Tema A").replace("Tema b", "Tema B").replace("Ai Act", "AI Act")
+    t = t.replace("Tema a", "Tema A").replace("Tema b", "Tema B").replace("Ai Act", "AI Act")
+    for n in ("María Dolores", "Paloma", "Cristina"):
+        t = re.sub(r"(?<![\wáéíóúñ])" + n.lower() + r"(?![\wáéíóúñ])", n, t, flags=re.I)
+    return t
 
 
 def a_word(html_final: Path, docx: Path, imagenes: Path, prefijo: str, ref: Path) -> None:

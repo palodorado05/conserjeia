@@ -2,9 +2,9 @@ CONSERJE IA - CARPETA DE ENTREGA
 ================================
 
 1_Memoria.docx ........ La memoria en Word, para editarla (se abre también en Google Docs).
-1_Memoria.pdf ......... La misma memoria en PDF: es la que se entrega (10 páginas).
+1_Memoria.pdf ......... La misma memoria en PDF: es la que se entrega (11 páginas).
 
-2_Slides.pdf .......... Las diapositivas del pitch de 5 minutos (8 diapositivas).
+2_Slides.pdf .......... Las diapositivas del pitch de 5 minutos (13, con una de demo).
 2_Slides.pptx ......... Las mismas en PowerPoint. Cada diapositiva lleva el guion en las NOTAS DEL ORADOR
                         (en modo presentador se ve el texto mientras se habla).
 
