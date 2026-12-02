@@ -113,10 +113,10 @@ class BackendMCP:
                                               "$select": ["id", "subject", "from", "body", "receivedDateTime"]})
         mensajes = r.get("value", []) if isinstance(r, dict) else []
         return [{"id": m["id"],
-                 "de": m.get("from", {}).get("emailAddress", {}).get("address", ""),
-                 "nombre": m.get("from", {}).get("emailAddress", {}).get("name", ""),
-                 "asunto": m.get("subject", ""),
-                 "cuerpo": _sin_html(m.get("body", {}).get("content", "") or m.get("bodyPreview", "")),
+                 "de": ((m.get("from") or {}).get("emailAddress") or {}).get("address") or "",
+                 "nombre": ((m.get("from") or {}).get("emailAddress") or {}).get("name") or "",
+                 "asunto": m.get("subject") or "",
+                 "cuerpo": _sin_html((m.get("body") or {}).get("content") or m.get("bodyPreview") or ""),
                  "fecha": m.get("receivedDateTime", "")} for m in mensajes]
 
     def correo_escribir(self, para, asunto, cuerpo, en_respuesta_a=None):

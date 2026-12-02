@@ -148,7 +148,7 @@ def procesar(mensaje: str, remitente: dict, canal: str = "chat", historial: list
     if responder_por_correo and remitente.get("email"):
         try:
             env = P.llamar("orquestador", "correo.escribir", para=remitente["email"],
-                           asunto="Re: " + (en_respuesta_a or {}).get("asunto", "tu mensaje"),
+                           asunto="Re: " + ((en_respuesta_a or {}).get("asunto") or "tu mensaje"),
                            cuerpo=out["respuesta"], en_respuesta_a=(en_respuesta_a or {}).get("id"))
             out["acciones"].append({"tipo": "correo", "texto": f"Respuesta enviada por {_donde('Outlook')} ({env['id']})"})
         except P.PlataformaCaida as e:
@@ -217,10 +217,15 @@ def procesar_bandeja(maximo: int = 20) -> list[dict]:
         hechos.add(c["id"])                       # se marcan como vistos y no se contestan
     _guardar_procesados(hechos)
     for c in [c for c in correos if c["id"] not in hechos][:maximo]:
-        with traza.sesion("correo") as t:
-            rem = {"email": c["de"], "nombre": c.get("nombre", ""), "vivienda": router._vivienda(c.get("nombre", ""))}
-            r = procesar(c["cuerpo"], rem, canal="correo", responder_por_correo=True, en_respuesta_a=c)
-            s = t.cerrar()
+        try:
+            with traza.sesion("correo") as t:
+                rem = {"email": c["de"], "nombre": c.get("nombre") or "", "vivienda": router._vivienda(c.get("nombre") or "")}
+                r = procesar(c.get("cuerpo") or "", rem, canal="correo", responder_por_correo=True, en_respuesta_a=c)
+                s = t.cerrar()
+        except Exception as e:                    # un correo raro no debe parar toda la bandeja
+            resultados.append({"correo": {k: c.get(k) for k in ("id", "de", "nombre", "asunto")},
+                               "error": f"No se pudo procesar este correo: {type(e).__name__}: {e}"})
+            continue
         hechos.add(c["id"])
         _guardar_procesados(hechos)
         resultados.append({"correo": {k: c[k] for k in ("id", "de", "nombre", "asunto")}, **r,
