@@ -8,7 +8,7 @@ CONSERJE IA - CARPETA DE ENTREGA
 2_Slides.pptx ......... Las mismas en PowerPoint. Cada diapositiva lleva el guion en las NOTAS DEL ORADOR
                         (en modo presentador se ve el texto mientras se habla).
 
-3_Guion_pitch.docx/pdf  Qué dice cada persona y cuánto tarda (Paloma 2 min con la demo; las otras dos, 1:30).
+3_Guion_pitch.docx/pdf  Qué dice cada persona y cuánto tarda (Paloma 2:20 con la demo y la parte técnica; las otras dos, 1:20).
 
 4_Preguntas_defensa.docx/pdf
                         48 preguntas probables del profesor, con la respuesta para decir en voz alta
