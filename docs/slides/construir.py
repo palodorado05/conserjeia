@@ -1,5 +1,5 @@
 """Construye slides.pdf (16:9) con las mismas cifras que la memoria. Uso: python docs/slides/construir.py
-Nombres: GRUPO, P1, P2, P3 como variables de entorno (si no, "Persona 1/2/3")."""
+Capturas de la demo en docs/slides/capturas/ (chat.png, incidencias.png, traza.png)."""
 import json
 import os
 import re
@@ -30,14 +30,13 @@ def main() -> None:
         f'<tr><th>Total</th><th class="n">{M.eur(total)}</th><th class="n">100 %</th></tr>'
     cc = json.loads((RAIZ / "logs/coste_construccion.json").read_text())
     v["CONSTRUCCION"] = M.eur(cc["coste"]["eur"], 0)
+    v["CACHE_PCT"] = M.pct(cc["fraccion_cacheada_entrada"], 1)
     v["MES_REC"] = str(r["escenarios"]["api"]["mes_recupera"])
     v["NSTAR_SVG"], v["CAJA_SVG"] = G.nstar(), G.caja()
     memo = (RAIZ / "docs/memoria/memoria.html").read_text(encoding="utf-8")
     i = memo.index('<svg viewBox="0 -16 660 346"')
     v["DIAGRAMA"] = memo[i:memo.index("</svg>", i) + 6]
     v["GRUPO"] = os.environ.get("GRUPO", "Paloma Dorado · Cristina Heckh · María Dolores de Liñán")
-    for k in ("P1", "P2", "P3"):
-        v[k] = os.environ.get(k, f"Persona {k[1]}")
     html = (AQUI / "slides.html").read_text(encoding="utf-8")
     html = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], html)
     (AQUI / "slides_final.html").write_text(html, encoding="utf-8")

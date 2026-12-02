@@ -158,7 +158,7 @@ def ancho_completo(docx: Path) -> None:
 def notas_del_guion() -> dict[int, str]:
     g = (RAIZ / "docs/extra/guion_final.html").read_text(encoding="utf-8")
     notas = {}
-    for m in re.finditer(r'<h3><span class="n">(\d)</span><span class="t">(.*?)</span></h3>\s*<div class="ejemplo">(.*?)</div>', g, re.S):
+    for m in re.finditer(r'<h3><span class="n">(\d+)</span><span class="t">(.*?)</span></h3>\s*<div class="ejemplo">(.*?)</div>', g, re.S):
         texto = re.sub(r"<br\s*/?>", "\n", m.group(3))
         texto = H.unescape(re.sub(r"<[^>]+>", "", texto))
         notas[int(m.group(1))] = f"{frase(H.unescape(m.group(2)))}\n\n" + re.sub(r"\n{3,}", "\n\n", texto).strip()

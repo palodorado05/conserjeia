@@ -28,10 +28,11 @@ def valores() -> dict:
     cc = json.loads((RAIZ / "logs/coste_construccion.json").read_text())
     rag = json.loads((RAIZ / "eval/resultados_rag.json").read_text(encoding="utf-8"))
     api = r["escenarios"]["api"]
-    nombres = [os.environ.get(k, f"Persona {k[1]}") for k in ("P1", "P2", "P3")]
+    por_defecto = {"P1": "María Dolores", "P2": "Paloma", "P3": "Cristina"}
+    nombres = [os.environ.get(k, por_defecto[k]) for k in ("P1", "P2", "P3")]
     v.update({
         "P1": nombres[0], "P2": nombres[1], "P3": nombres[2], "P2N": nombres[1], "P3N": nombres[2],
-        "GRUPO_FRASE": os.environ.get("GRUPO_FRASE", f"{nombres[0]}, {nombres[1]} y {nombres[2]}"),
+        "GRUPO_FRASE": os.environ.get("GRUPO_FRASE", "María Dolores de Liñán, Paloma Dorado y Cristina Heckh"),
         "RECALL3_DICHO": M.num(rag["modos"]["hibrido"]["acierto@3"] * 100) + " %",
         "CITA_DICHA": (M.num(rag["llm"]["cita_correcta"] * 100) + " % de las preguntas") if rag.get("llm") else "[cifra pendiente]",
         "API_COM_DICHO": M.num(r["api_sesion_eur"] * r["ses_mes"] * 100) + " céntimos",
