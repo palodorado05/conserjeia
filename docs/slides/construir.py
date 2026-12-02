@@ -35,7 +35,7 @@ def main() -> None:
     memo = (RAIZ / "docs/memoria/memoria.html").read_text(encoding="utf-8")
     i = memo.index('<svg viewBox="0 -16 660 346"')
     v["DIAGRAMA"] = memo[i:memo.index("</svg>", i) + 6]
-    v["GRUPO"] = os.environ.get("GRUPO", "Persona 1 · Persona 2 · Persona 3")
+    v["GRUPO"] = os.environ.get("GRUPO", "Paloma Dorado · Cristina Heckh · María Dolores de Liñán")
     for k in ("P1", "P2", "P3"):
         v[k] = os.environ.get(k, f"Persona {k[1]}")
     html = (AQUI / "slides.html").read_text(encoding="utf-8")
