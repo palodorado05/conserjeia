@@ -61,6 +61,8 @@ def valores() -> dict:
         "ROI_API": num(api["roi"], 1) + "×", "ROI_SRV": num(srv["roi"], 1) + "×",
         "COSTE_COM": eur(api["coste_comunidad_1x"], 2), "COSTE_10X": eur(api["coste_comunidad_10x"], 2),
         "PCT_FIJO": pct(api["pct_fijo_final"], 0),
+        "MES_REC_M": str(api["mes_recupera"]),
+        "NSTAR_R": num(round(r["n_star_comunidades"], -2)),
     }
     # presupuesto de un mes (mes 36, API), como la tabla del Tema B
     com = r["comunidades_mes36"]
